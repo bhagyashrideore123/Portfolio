@@ -61,29 +61,42 @@
     text-decoration: none;
     font-family: Josefin Sans;
     font-size: 26px;
+    font-weight: 500;
   }
   a:hover { 
     color: $secondary;  }
-  &_active {
-    font-size: 26px;
-  }
-  &_active:hover {
-    color: $secondary;
-    cursor: pointer;
-    background-image: url('/assets/fonts/images/icons/menu-background.svg');
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: cover;
-  }
-  
+  &_link,
+  &_lang span {
+  padding: 4px 14px;            
+  color: $background;
+  text-decoration: none;
+  font-family: 'Josefin Sans', sans-serif;
+  font-weight: 500;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;   
+  cursor: pointer;
+}
+
+&_link:hover,
+&_link.active,
+&_lang span:hover,
+&_lang span.active {
+  color: $secondary;            
+  background-image: url('/assets/fonts/images/icons/Active_Background_Menu.svg');
+}
+
+&_lang {
+  display: flex;
+  gap: 8px;
+}
   }
   .mobile-header{
     display: none;
   }
 
 
-
-@media screen and (max-width: $mobile_medium) {
+@media screen and (max-width: 1024px) {
 
   .mobile-header {
       position: fixed;

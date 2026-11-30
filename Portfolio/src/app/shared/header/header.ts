@@ -16,11 +16,10 @@ export class Header {
   english = 'EN';
   german = 'DE';
 
+  activeLink = '';        
+  activeLang = 'en';    
+
   useLanguage(language: string): void {
     this.translate.use(language);
-  }
-
-  setBurgerMenu(){
-    
   }
 }

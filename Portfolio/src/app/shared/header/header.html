@@ -10,16 +10,20 @@
         </figure>
 
         <div class="main-header_headerMenu_item main-header_flex">
-            <a href="#why-me" class="main-header_headerMenu_item">{{'header.why-me' | translate}}</a>
-            <a href="#skills" class="main-header_headerMenu_item">{{'header.skills' | translate}}</a>
-            <a href="#projects" class="main-header_headerMenu_item">{{'header.projects' | translate}}</a>
-            <a href="#contact" class="main-header_headerMenu_item">{{'header.contact' | translate}}</a>
+            <a href="#why-me" class="main-header_link"  [class.active]="activeLink === 'why-me'" (click)="activeLink = 'why-me'">
+            {{'header.why-me' | translate}}</a>
+            <a href="#skills" class="main-header_link"  [class.active]="activeLink === 'skills'" (click)="activeLink = 'skills'">
+            {{'header.skills' | translate}}</a>
+            <a href="#projects" class="main-header_link" [class.active]="activeLink === 'projects'" (click)="activeLink = 'projects'">
+            {{'header.projects' | translate}}</a>
+            <a href="#contact" class="main-header_link"  [class.active]="activeLink === 'contact'" (click)="activeLink = 'contact'">
+            {{'header.contact' | translate}}</a>
 
         </div>
         <div>
-            <div>
-                <span (click)="useLanguage('de')" class="main-header_active">{{german}}</span><span
-                    (click)="useLanguage('en')" class="main-header_active"> {{english}}</span>
+            <div class="main-header_lang">
+                <span (click)="useLanguage('de')" class="main-header_active"  [class.active]="activeLang === 'de'">{{german}}</span><span
+                    (click)="useLanguage('en')" class="main-header_active" [class.active]="activeLang === 'en'"> {{english}}</span>
             </div>
         </div>
     </div>

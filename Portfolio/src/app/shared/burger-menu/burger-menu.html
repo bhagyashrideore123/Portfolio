@@ -6,8 +6,8 @@
             <a href="#contact" class="main-header_headerMenu_item">{{'header.contact' | translate}}</a>
   </nav>
 
-  <div class="burger_overlay_lang">
-    <span (click)="useLanguage('de')">DE</span>
-    <span (click)="useLanguage('en')">EN</span>
+  <div class="burger_overlay_lang" (click)="menu.close()">
+    <span  (click)="useLanguage('de')">DE</span>
+    <span  (click)="useLanguage('en')">EN</span>
   </div>
 </div>

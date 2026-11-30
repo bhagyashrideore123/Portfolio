@@ -157,21 +157,23 @@
     &-text {
       p {
         text-align: center;
+        font-family: 'Josefin Sans', sans-serif;
+        font-weight: 400;
       }
     }
   }
 }
-@media screen and (max-width: 767px) {
+@media screen and (max-width: 1024px) {
   .hero {
     padding: 80px 24px 40px;   
     figure { display: none; }
   }
-  .hero_wrapper        { flex-direction: column; }
+  .hero_wrapper        { flex-direction: column;gap: 20px; }
   .hero_social-icons   { display: none; }
   .hero_detail         { padding: 0; gap: unset; }
   .hero_wrapper_back_image {
     flex: none;
-    height: 320px;
+    height: clamp(320px, calc(155px + 51.56vw), 683px);
   }
   .hero_scroll-down    { margin-top: 30px; }
   .hero_wrapper_back_image {
