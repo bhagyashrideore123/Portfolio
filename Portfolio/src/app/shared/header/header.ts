@@ -16,7 +16,7 @@ export class Header {
   english = 'EN';
   german = 'DE';
 
-  activeLink = '';        
+  activeLink = 'de';        
   activeLang = 'en';    
 
   useLanguage(language: string): void {

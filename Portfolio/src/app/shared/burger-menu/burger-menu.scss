@@ -20,13 +20,15 @@
   background-repeat: no-repeat;
   background-position: bottom;
   background-size: contain;  
-  gap: 30px;
+  gap: 40px;
   font-weight: 400;
 }
 .burger_overlay_lang {
   @include styles.flex-center;
   justify-content: center;
   gap: 30px;
+    font-size: 25px;
+    font-weight: 400;
 }
 nav {
   @include styles.flex-center;

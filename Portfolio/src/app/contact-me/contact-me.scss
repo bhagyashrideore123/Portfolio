@@ -68,6 +68,11 @@
     justify-content: center;
     gap: 30px;
     padding-top: 50px;
+    .contact_para{
+      p{
+        line-height: 120%;
+      }
+    }
   }
 
   &_para {
@@ -266,6 +271,7 @@
   .contact_align_info {
     flex-direction: column;
     justify-content: flex-start;
+   
   }
 
   .contact_form_button {
@@ -322,6 +328,7 @@
   .contact_align_info {
     flex-direction: column;
     justify-content: flex-start;
+   
   }
 
   .contact input {
@@ -333,7 +340,7 @@
     max-width: 460px;
     min-width: 460px;
   }
-
+ 
   .contact_para1 {
     width: 100%;
   }
