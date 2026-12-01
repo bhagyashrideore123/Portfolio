@@ -1,110 +1,222 @@
+// @use '../../../public/assets/styles';
+
+// .whyme {
+//   @include styles.flex-center;
+//   background-color: styles.$background;
+//   flex-direction: column;
+//   color: styles.$secondary;
+//   width: 100%;
+//   font-family: Josefin Sans;
+
+//   &_wrapper {
+//     text-align: center;
+//     max-width: 1440px;
+//     margin-top: 115px;
+//   }
+//   &_text {
+//     @include styles.flex-center;
+//     width: 50%;
+//     justify-content: center;
+//     font-size: 1.8rem;
+//   }
+//   &_text_btn {
+//     width: 30%;
+//     text-align: justify;
+//   }
+//   &_text-color {
+//     color: styles.$primary;
+//   }
+//   &_blocks {
+//     @include styles.flex-center;
+//     align-items: self-start;
+    //justify-content: center;
+//     margin-top: 80px;
+//   }
+
+//   &_letsTalk {
+//     padding: 13px 30px;
+//     border-radius: 30px;
+//     border: 1px solid styles.$primary;
+//     background-color: styles.$background;
+//     color: styles.$primary;
+//     float: right;
+//   }
+
+//   &_letsTalk:hover {
+//     cursor: pointer;
+//     padding: 13px 30px;
+//     border: 1px solid styles.$primary;
+//     background-color: styles.$button_hover;
+//     color: styles.$primary;
+//   }
+// }
+
+// @media screen and (max-width: 480px) {
+//   .whyme{
+//     padding: 20px;
+//   }
+
+//   .whyme_blocks {
+//     flex-direction: column;
+//     align-items: center;
+//     justify-content: center;
+//     gap:32px ;
+   
+//   }
+//   .whyme_letsTalk{
+//     display: none;
+//   }
+//  .whyme_text{
+//   width: 100%;
+//    text-align: center;
+
+//  }
+//  .whyme_text_btn{
+//   width: 100%;
+//    text-align: center;
+//     p{
+//     line-height: 140%;
+//    }
+//  }
+// }
+//  @media screen and (min-width: 481px) and (max-width: 768px){
+//    .whyme{
+//     padding: 40px;
+//   }
+
+//   .whyme_blocks {
+//     flex-direction: column;
+//     align-items: center;
+//     justify-content: center;
+//     gap:40px ;
+   
+//   }
+//   .whyme_letsTalk{
+//     display: none;
+//   }
+//  .whyme_text{
+//   width: 100%;
+//    text-align: center;
+//  }
+//  .whyme_text_btn{
+//   width: 100%;
+//    text-align: center;
+  
+//    p{
+//     line-height: 140%;
+//    }
+//  }
+//  }
+// @media screen and (min-width: 768px) and (max-width: 1024px){}
+
 @use '../../../public/assets/styles';
 
 .whyme {
-  @include styles.flex-center;
-  background-color: styles.$background;
-  flex-direction: column;
-  color: styles.$secondary;
+  display: flex;
+  justify-content: center;
   width: 100%;
-  font-family: Josefin Sans;
+  box-sizing: border-box;
+  padding: clamp(115px, 9vw, 140px) clamp(20px, 5vw, 80px) clamp(32px, 5vw, 80px);
+  background-color: styles.$background;
+  color: styles.$secondary;
+  font-family: 'Josefin Sans', sans-serif;
 
   &_wrapper {
-    text-align: center;
+    width: 100%;
     max-width: 1440px;
-    margin-top: 115px;
+    text-align: center;
   }
-  &_text {
-    @include styles.flex-center;
-    width: 50%;
+
+  &_blocks {
+    display: flex;
+    align-items: flex-start;
     justify-content: center;
-    font-size: 1.8rem;
+    gap: clamp(32px, 6vw, 100px);
+    margin-top: clamp(40px, 6vw, 80px);
   }
-  &_text_btn {
-    width: 30%;
-    text-align: justify;
+
+  &_text {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(12px, 2vw, 24px);
+    font-size: clamp(1.25rem, 2.5vw, 1.8rem);
   }
+
+  &_img {
+    flex-shrink: 0;
+    width: clamp(48px, 6vw, 80px);
+    height: auto;
+  }
+
   &_text-color {
     color: styles.$primary;
   }
-  &_blocks {
-    @include styles.flex-center;
-    align-items: self-start;
-    //justify-content: center;
-    margin-top: 80px;
+
+  &_text_btn {
+    flex: 0 1 clamp(260px, 36vw, 460px);
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: clamp(16px, 2vw, 24px);
+
+    p {
+      width: 100%;
+      text-align: left;
+      font-size: clamp(1rem, 1.25vw, 1.25rem);
+      line-height: 1.5;
+    }
   }
 
   &_letsTalk {
+    display: inline-block;
     padding: 13px 30px;
-    border-radius: 30px;
     border: 1px solid styles.$primary;
+    border-radius: 30px;
     background-color: styles.$background;
     color: styles.$primary;
-    float: right;
+    font: inherit;
+    font-size: clamp(0.9rem, 1vw, 1.1rem);
+    text-decoration: none;
+    transition: background-color 0.3s ease;
   }
 
   &_letsTalk:hover {
-    cursor: pointer;
-    padding: 13px 30px;
-    border: 1px solid styles.$primary;
     background-color: styles.$button_hover;
-    color: styles.$primary;
+  }
+
+  &_letsTalk:focus-visible {
+    outline: 2px solid styles.$primary;
+    outline-offset: 3px;
   }
 }
 
-@media screen and (max-width: 480px) {
-  .whyme{
-    padding: 20px;
-  }
-
+@media screen and (max-width: 768px) {
   .whyme_blocks {
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap:32px ;
-   
   }
-  .whyme_letsTalk{
+
+  .whyme_text,
+  .whyme_text_btn {
+    flex: none;
+    width: 100%;
+  }
+
+  .whyme_text_btn {
+    align-items: center;
+    max-width: 40rem;
+
+    p {
+      text-align: center;
+      line-height: 1.4;
+    }
+  }
+
+  .whyme_letsTalk {
     display: none;
   }
- .whyme_text{
-  width: 100%;
-   text-align: center;
-
- }
- .whyme_text_btn{
-  width: 100%;
-   text-align: center;
-    p{
-    line-height: 140%;
-   }
- }
 }
- @media screen and (min-width: 481px) and (max-width: 768px){
-   .whyme{
-    padding: 40px;
-  }
-
-  .whyme_blocks {
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap:40px ;
-   
-  }
-  .whyme_letsTalk{
-    display: none;
-  }
- .whyme_text{
-  width: 100%;
-   text-align: center;
- }
- .whyme_text_btn{
-  width: 100%;
-   text-align: center;
-  
-   p{
-    line-height: 140%;
-   }
- }
- }
-// @media screen and (min-width: 768px) and (max-width: 1024px){}

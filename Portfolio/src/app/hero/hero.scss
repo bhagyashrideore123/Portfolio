@@ -1,186 +1,3 @@
-// @use '../../../public/assets/styles';
-
-// .hero {
-//   @include styles.flex-center;
-//   display: grid;                        
-//   grid-template-columns: minmax(0, 1fr);
-//   justify-items: center;                
-//   align-items: center;                 
-//   width: 100%;
-//   min-height: calc(100dvh - 104px);
-//   padding: clamp(40px, 7vw, 100px) clamp(24px, 7vw, 100px) 0;   
-//   background-color: styles.$background;
-
-//   &_wrapper_back_image.menu_open,
-//   &_wrapper_back_image.menu_open:hover {
-//     background-image: none;  
-//     display: flex;
-//     justify-content: center;
-//     align-items: center;
-//   }
-//   &_backdrop {
-//     position: fixed;
-//     inset: 0;
-//     z-index: 5;
-//   }
-//   &_logo_responsive{
-//     display: none;
-//   }
-//   &_wrapper {
-//     @include styles.flex-center;
-//     align-items: stretch;                 
-//     justify-content: space-between;
-//     width: 100%;
-//     max-width: 1440px;
-
-//     &_back_image {
-//       flex: 1 1 0;                       
-//       min-width: 0;                       
-//       position: relative;             
-//       background-image: url('/assets/fonts/images/photo/avatar-default-without hover.svg');
-//       background-repeat: no-repeat;
-//       background-position: center calc(100% + min(2.2vw, 41px)); 
-//       background-size: contain;
-//       transition: all 0.5s ease-in-out;
-//     }
-//     &_back_image:hover {
-//       background-image: url('/assets/fonts/images/photo/avatar-default.svg');
-//     }
-//   }
-//   &_img {
-//     width: 66px;
-//     height: 73px;
-//   }
- 
-//   h1 {
-//    font-size: clamp(2rem, 6.1vw, 5.5rem);   
-//     font-weight: 400;
-//     color: styles.$secondary;
-//   }
-//   h5 {
-//     color: styles.$secondary;
-//     font-weight: 400;
-//     font-size: 1rem;
-//     font-family: Anta;
-//   }
-//   p {
-//     color: styles.$secondary;
-//     font-size: clamp(1.25rem, 2.5vw, 2.5rem);
-//     font-family: Anta;
-//   }
-
-//   figure {
-//     @include styles.flex-center;
-//     justify-content: center;
-//     flex-direction: column;
-//     align-items: center;
-//     img {
-//       transition: transform 0.5s ease-in-out;
-//     }
-//     img:hover {
-//       transition: transform 0.5s ease-in-out;
-//       transform: scaleX(1.2);
-//     }
-//   }
-//   &_row_align {
-//     @include styles.flex-center;
-//     flex-direction: row;
-//     justify-content: center;
-//     width: 100%;
-//     .logoTxt {
-//       font-size: 1rem;
-//       color: styles.$primary;
-//     }
-//     .flex_text_logo {
-//       display: flex;
-//       justify-content: center;
-//       flex-direction: column;
-//       align-items: center;
-//     }
-//   }
-//   &_social-icons {
-//     @include styles.flex-center;
-//     flex-direction: column;
-//     align-items: center;
-//     justify-content: space-between;
-//     gap: 16px;
-//     position: absolute;
-//     top: 0;
-//     right: 0;
-//     .img1 ,.img2, .img3{
-//       width: 30px;
-//       height: 30px;
-//     }
-    
-
-//     .img1:hover {
-//       // gap: 16px;
-
-//       content: url('/assets/fonts/images/icons/mail blue.svg');
-//     }
-//     .img2:hover {
-//       // git
-//       // gap: 16px;
-      
-//       content: url('/assets/fonts/images/icons/githover1.svg');
-//     }
-//     .img3:hover {
-//       //  linked
-//       // gap: 16px;
-
-//       content: url('/assets/fonts/images/icons/linkedinhoverimg.svg');
-//     }
-    
-//   }
-
-//   &_scroll-down {
-//     padding: 10px 5px;
-//     border: 1px solid styles.$primary;
-//     border-radius: 30px;
-//   }
-//   &_scroll-down:hover {
-//     cursor: pointer;
-//     padding: 10px 5px;
-//     border: 1px solid styles.$primary;
-//     background-color: styles.$button_hover;
-//     color: styles.$primary;
-//   }
-//   &_detail {
-//     @include styles.flex-center;
-//     flex: 1 1 0;                         
-//     min-width: 0;                         
-//     align-self: center;                  
-//     gap: clamp(32px, 7vw, 100px);         
-//     justify-content: space-between;
-//     flex-direction: column;
-//     padding-left: clamp(16px, 7vw, 100px);   
-//     &-text {
-//       p {
-//         text-align: center;
-//         font-family: 'Josefin Sans', sans-serif;
-//         font-weight: 400;
-//       }
-//     }
-//   }
-// }
-// @media screen and (max-width: 1024px) {
-//   .hero {
-//     padding: 80px 24px 40px;   
-//     figure { display: none; }
-//   }
-//   .hero_wrapper        { flex-direction: column;gap: 20px; }
-//   .hero_social-icons   { display: none; }
-//   .hero_detail         { padding: 0; gap: unset; }
-//   .hero_wrapper_back_image {
-//     flex: none;
-//     height: clamp(320px, calc(155px + 51.56vw), 683px);
-//   }
-//   .hero_scroll-down    { margin-top: 30px; }
-//   .hero_wrapper_back_image {
-//     background-image: url('/assets/fonts/images/photo/mobile view image.svg');
-//   }
-// }
-
 @use '../../../public/assets/styles';
 
 .hero {
@@ -297,20 +114,12 @@
     
 
     .img1:hover {
-      // gap: 16px;
-
       content: url('/assets/fonts/images/icons/mail blue.svg');
     }
     .img2:hover {
-      // git
-      // gap: 16px;
-      
       content: url('/assets/fonts/images/icons/githover1.svg');
     }
     .img3:hover {
-      //  linked
-      // gap: 16px;
-
       content: url('/assets/fonts/images/icons/linkedinhoverimg.svg');
     }
     
@@ -342,6 +151,7 @@
         text-align: center;
         font-family: 'Josefin Sans', sans-serif;
         font-weight: 400;
+        padding-top: 16px;
       }
     }
   }
@@ -364,32 +174,29 @@
   }
 }
 
-// ===== Desktop: screens wider than 1024px (like the Figma design) =====
+// ===== Desktop: screens wider than 1024px =====
 @media screen and (min-width: 1025px) {
   .hero {
     box-sizing: border-box;
     min-height: 0;
-    align-items: stretch;                       // wrapper fills the hero, so the photo can sit on the header
+    align-items: stretch;                       
     grid-template-rows: minmax(0, 1fr);
-    // short + wide like Figma: about 58% of the width,
-    // never taller than the screen, never taller than 840px (extra-wide screens / zoom 50%)
     height: clamp(520px, min(58vw, calc(100dvh - 104px)), 840px);
-    padding: clamp(24px, 3.5vw, 48px) clamp(24px, 7vw, 100px) 0;   // bottom = 0 -> photo touches the header
+    padding: clamp(24px, 3.5vw, 48px) clamp(24px, 7vw, 100px) 0;   
   }
 
   .hero_wrapper_back_image {
     background-image: url('/assets/fonts/images/photo/avatar desktop.svg');
-    background-position: center bottom;         // photo sits on the bottom edge
+    background-position: center bottom;         
   }
   .hero_wrapper_back_image:hover {
     background-image: url('/assets/fonts/images/photo/avatar-default_revised.svg');
-    background-position: center bottom;         // photo sits on the bottom edge
+    background-position: center bottom;         
   }
 
   .hero_detail {
-    align-self: stretch;                        // same height as the photo
-    justify-content: space-evenly;              // logo on top, name in the middle, arrow at the bottom
-    gap: 16px;
+    align-self: stretch;                        
+    justify-content: space-evenly;              
     padding-left: clamp(16px, 4vw, 60px);
   }
 }
