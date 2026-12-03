@@ -1,6 +1,6 @@
 @use './variables' as *;
 @use './mixins.scss' as m;
-
+html, body { background-color: #262E34; }
 * {
     margin: 0;
     padding: 0;

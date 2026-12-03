@@ -36,8 +36,10 @@
                     @if(userForm.controls['name'].errors?.['required']){
                     <!-- <img class="contact_input_check" src="assets/fonts/images/icons/check.svg" alt=""> -->
                     <span class="error stdError">{{'contact.your_name_required'|translate}}</span><br>
-                    }@else if(userForm.controls['name'].errors?.['forbiddenNameValidator']){
-
+                    }@else if(userForm.controls['name'].errors?.['noLeadingSpace']){
+                        <span class="error stdError">
+                            {{'contact.space_error'|translate}}
+                        </span><br>
                     }
                     @else {
                     <label for="name">{{'contact.your_name'|translate}}</label><br>
@@ -51,16 +53,20 @@
                 <div>
                     @if (userForm.controls['email'].touched || userForm.controls['email'].dirty) {
                     <!-- <img class="contact_input_check" src="assets/fonts/images/icons/check.svg" alt=""> -->
-                    @if (userForm.controls['email'].errors?.['required']) {
-                    <span class="error stdError">{{'contact.your_email_required'|translate}}</span><br>
-                    }
-                    @else if (userForm.controls['email'].errors?.['pattern'] ||
-                    userForm.controls['email'].errors?.['email']) {
-                    <span class="error stdError">{{'contact.your_email_pattern'|translate}}</span><br>
-                    }
-                    @else {
-                    <label for="email">{{'contact.your_email'|translate}}</label><br>
-                    }
+                        @if (userForm.controls['email'].errors?.['required']) {
+                        <span class="error stdError">{{'contact.your_email_required'|translate}}</span><br>
+                        }
+                        @else if (userForm.controls['email'].errors?.['pattern'] ||
+                        userForm.controls['email'].errors?.['email']) {
+                        <span class="error stdError">{{'contact.your_email_pattern'|translate}}</span><br>
+                        }@else if (userForm.controls['email'].errors?.['noLeadingSpace']) {
+                        <span class="error stdError">
+                        {{'contact.space_error'|translate}}
+                        </span><br>
+                        }
+                        @else {
+                        <label for="email">{{'contact.your_email'|translate}}</label><br>
+                        }
                     } @else {
                     <label for="email">{{'contact.your_email'|translate}}</label><br>
                     }
@@ -72,8 +78,12 @@
                 @if(userForm.controls['message'].touched ||
                 userForm.controls['message'].dirty){
                 <!-- <img class="contact_input_check" src="assets/fonts/images/icons/check.svg" alt=""> -->
-                @if(userForm.controls['message'].errors?.['required']){
-                <span class="error stdError">{{'contact.Your_Message_required'|translate}}</span><br>
+                    @if(userForm.controls['message'].errors?.['required']){
+                    <span class="error stdError">{{'contact.Your_Message_required'|translate}}</span><br>
+                    }@else if (userForm.controls['message'].errors?.['noLeadingSpace']) {
+                <span class="error stdError">
+                    {{'contact.space_error'|translate}}
+                </span><br>
                 }
                 }@else {
                 <label class="contact_form_message_label" for="message">{{'contact.Your_message'|translate}}</label><br>

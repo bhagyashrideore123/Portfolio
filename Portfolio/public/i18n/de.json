@@ -52,6 +52,7 @@
     "project": "Projekt",
     "linkedin": "LinkedIn-Profil",
     "title": "Kontaktieren Sie mich",
+    "space_error":"Am Anfang sind keine Leerzeichen erlaubt.",
     "your_name": "Ihr Name",
     "your_name_required": "Ihr Name ist erforderlich",
     "your_email": "Ihre E-Mail",

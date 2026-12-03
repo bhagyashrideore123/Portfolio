@@ -52,6 +52,7 @@
     "project":"Project",
     "linkedin":"Linked In Profile",
     "title": "Contact me",
+    "space_error":"No spaces allowed at the beginning.",
     "your_name":"Your name",
     "your_name_required":"Your name is required",
     "your_email":"Your Email",

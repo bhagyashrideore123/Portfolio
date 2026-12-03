@@ -4,6 +4,15 @@ import { Router } from '@angular/router';
 import { TranslateDirective, TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 
+export function noLeadingSpaceValidator(): ValidatorFn {
+  return (control: AbstractControl): ValidationErrors | null => {
+    if (typeof control.value === 'string' && control.value.startsWith(' ')) {
+      return { noLeadingSpace: true };
+    }
+    return null;
+  };
+}
+
 @Component({
   imports: [ReactiveFormsModule,TranslatePipe, TranslateDirective],
   selector: 'app-contact-me',
@@ -18,9 +27,9 @@ export class ContactMe {
   sentForm: boolean = false;
 
   userForm = this.fb.group({
-      name:['',[Validators.required]],
-      email:['',[Validators.required, Validators.email, Validators.pattern('^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$')]] ,
-      message:['',[Validators.required, Validators.maxLength(200)]],
+      name:['',[Validators.required,  noLeadingSpaceValidator()]],
+      email:['',[Validators.required, Validators.email, Validators.pattern('^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$'), noLeadingSpaceValidator()]] ,
+      message:['',[Validators.required, Validators.maxLength(200), noLeadingSpaceValidator()]],
       policycheck:[false,Validators.requiredTrue]
   })
 
