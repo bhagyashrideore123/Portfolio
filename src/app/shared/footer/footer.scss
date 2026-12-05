@@ -31,10 +31,12 @@
       flex-direction: column;
       align-items: center;
     }
+
     h5 {
       color: styles.$secondary;
       font-family: Anta;
     }
+
     p {
       color: styles.$background;
       font-family: Anta;
@@ -46,33 +48,40 @@
       padding-top: 16px;
     }
   }
+
   a,
   p {
     text-decoration: none;
     color: styles.$background;
-}
+  }
+
   h5 {
     color: styles.$secondary;
-}
+  }
+
   a:hover {
     color: styles.$secondary;
-}
-&_iconAlign {
+  }
+
+  &_iconAlign {
     @include styles.flex-center;
     gap: 16px;
     justify-content: space-between;
 
-    .img1:hover{
-content: url('/assets/fonts/images/icons/gitHoverDesk.svg');
+    .img1:hover {
+      content: url('../../../public/assets/fonts/images/icons/gitHoverDesk.svg');
     }
-    .img2:hover{
-content: url('/assets/fonts/images/icons/emailhoverdesk.svg');
+
+    .img2:hover {
+      content: url('../../../public/assets/fonts/images/icons/emailhoverdesk.svg');
     }
-    .img3:hover{
-content: url('/assets/fonts/images/icons/linkedinHoverDesk.svg');
+
+    .img3:hover {
+      content: url('../../../public/assets/fonts/images/icons/linkedinHoverDesk.svg');
     }
+  }
 }
-}
+
 @media screen and (max-width: 1024px) {
   .main-footer {
     position: fixed;
@@ -90,14 +99,23 @@ content: url('/assets/fonts/images/icons/linkedinHoverDesk.svg');
     }
 
     // order: logo → icons → text
-    &_logo      { order: 1; }
-    &_iconAlign { order: 2; }
-    &_text      { order: 3; }
+    &_logo {
+      order: 1;
+    }
+
+    &_iconAlign {
+      order: 2;
+    }
+
+    &_text {
+      order: 3;
+    }
 
     figure {
       img {
         width: 36px;
       }
+
       h5,
       p {
         font-size: 0.9rem;
@@ -112,9 +130,18 @@ content: url('/assets/fonts/images/icons/linkedinHoverDesk.svg');
         width: 28px;
         height: 28px;
       }
-      .img1 { content: url('/assets/fonts/images/icons/Github_mobile.svg'); }
-      .img2 { content: url('/assets/fonts/images/icons/Email_mobile.svg'); }
-      .img3 { content: url('/assets/fonts/images/icons/Linkedin_mobile.svg'); }
+
+      .img1 {
+        content: url('../../../public/assets/fonts/images/icons/Github_mobile.svg');
+      }
+
+      .img2 {
+        content: url('../../../public/assets/fonts/images/icons/Email_mobile.svg');
+      }
+
+      .img3 {
+        content: url('../../../public/assets/fonts/images/icons/Linkedin_mobile.svg');
+      }
     }
 
     &_text {
@@ -137,5 +164,3 @@ content: url('/assets/fonts/images/icons/linkedinHoverDesk.svg');
     font-size: 1.2rem;
   }
 }
-
-

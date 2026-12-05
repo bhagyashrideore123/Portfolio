@@ -37,14 +37,14 @@
       flex: 1 1 0;                       
       min-width: 0;                       
       position: relative;             
-      background-image: url('/assets/fonts/images/photo/avatar-default-without hover.svg');
+      background-image: url('../../../public/assets/fonts/images/photo/avatar-default-without hover.svg');
       background-repeat: no-repeat;
       background-position: center calc(100% + min(2.2vw, 41px)); 
       background-size: contain;
       transition: all 0.5s ease-in-out;
     }
     &_back_image:hover {
-      background-image: url('/assets/fonts/images/photo/avatar-default.svg');
+      background-image: url('../../../public/assets/fonts/images/photo/avatar-default.svg');
     }
   }
   &_img {
@@ -114,13 +114,13 @@
     
 
     .img1:hover {
-      content: url('/assets/fonts/images/icons/mail blue.svg');
+      content: url('../../../public/assets/fonts/images/icons/mail blue.svg');
     }
     .img2:hover {
-      content: url('/assets/fonts/images/icons/githover1.svg');
+      content: url('../../../public/assets/fonts/images/icons/githover1.svg');
     }
     .img3:hover {
-      content: url('/assets/fonts/images/icons/linkedinhoverimg.svg');
+      content: url('../../../public/assets/fonts/images/icons/linkedinhoverimg.svg');
     }
     
   }
@@ -170,7 +170,7 @@
   }
   .hero_scroll-down    { margin-top: 30px; }
   .hero_wrapper_back_image {
-    background-image: url('/assets/fonts/images/photo/mobile view image.svg');
+    background-image: url('../../../public/assets/fonts/images/photo/mobile view image.svg');
   }
 }
 
@@ -190,11 +190,11 @@
   }
 
   .hero_wrapper_back_image {
-    background-image: url('/assets/fonts/images/photo/avatar desktop.svg');
+    background-image: url('../../../public/assets/fonts/images/photo/avatar desktop.svg');
     background-position: center bottom;
   }
   .hero_wrapper_back_image:hover {
-    background-image: url('/assets/fonts/images/photo/avatar-default_revised.svg');
+    background-image: url('../../../public/assets/fonts/images/photo/avatar-default_revised.svg');
     background-position: center bottom;
   }
 
@@ -223,7 +223,7 @@
   
   .hero_wrapper_back_image,
   .hero_wrapper_back_image:hover {
-    background-image: url('/assets/fonts/images/photo/mobile view image.svg');
+    background-image: url('../../../public/assets/fonts/images/photo/mobile view image.svg');
     background-position: center;
   }
 

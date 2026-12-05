@@ -1,9 +1,9 @@
 @use '../../../../public/assets/styles' as *;
 
 
- 
 
-  .main-header {
+
+.main-header {
   @include flex-center;
   position: sticky;
   top: 0;
@@ -18,7 +18,7 @@
   width: 100%;
   background-color: $header_footer_back;
 
- 
+
   figure {
     @include flex-center;
     justify-content: center;
@@ -31,10 +31,12 @@
       flex-direction: column;
       align-items: center;
     }
+
     h5 {
       color: $secondary;
       font-family: Anta;
     }
+
     p {
       color: $background;
       font-family: Anta;
@@ -47,11 +49,12 @@
     justify-content: space-around;
     width: 100%;
   }
-  
+
   &_logo {
     width: 58px;
     height: 72px;
   }
+
   &_headerMenu_item {
     @include flex-center;
     flex-direction: row;
@@ -64,56 +67,60 @@
     font-size: clamp(16px, calc(13.143px + 0.893vw), 26px);
     font-weight: 500;
   }
-  a:hover { 
-    color: $secondary;  }
+
+  a:hover {
+    color: $secondary;
+  }
+
   &_link,
   &_lang span {
-  padding: 4px 14px;            
-  color: $background;
-  text-decoration: none;
-  font-family: 'Josefin Sans', sans-serif;
-  font-weight: 500;
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: 100% 100%;   
-  cursor: pointer;
+    padding: 4px 14px;
+    color: $background;
+    text-decoration: none;
+    font-family: 'Josefin Sans', sans-serif;
+    font-weight: 500;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100% 100%;
+    cursor: pointer;
+  }
+
+  &_link:hover,
+  &_link.active,
+  &_lang span:hover,
+  &_lang span.active {
+    color: $secondary;
+    background-image: url('../../../public/assets/fonts/images/icons/Active_Background_Menu.svg');
+  }
+
+  &_lang {
+    display: flex;
+    // gap: 8px;
+  }
 }
 
-&_link:hover,
-&_link.active,
-&_lang span:hover,
-&_lang span.active {
-  color: $secondary;            
-  background-image: url('/assets/fonts/images/icons/Active_Background_Menu.svg');
+.mobile-header {
+  display: none;
 }
-
-&_lang {
-  display: flex;
-  // gap: 8px;
-}
-  }
-  .mobile-header{
-    display: none;
-  }
 
 
 @media screen and (max-width: 1024px) {
 
   .mobile-header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      display: flex;
-      width: 100%;
-      padding: 10px 16px;
-      background-color: $background;
-      justify-content: space-between;
-      align-items: center;
-      z-index: 10;              
-      box-sizing: border-box;   
-      box-shadow: 5px 5px 15px 0px rgba(0, 0, 0, 0.20);
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    width: 100%;
+    padding: 10px 16px;
+    background-color: $background;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10;
+    box-sizing: border-box;
+    box-shadow: 5px 5px 15px 0px rgba(0, 0, 0, 0.20);
 
-    .removeDefaultStyle{
+    .removeDefaultStyle {
       background: none;
       color: inherit;
       border: none;
@@ -122,26 +129,29 @@
       cursor: pointer;
       outline: inherit;
     }
-      figure {
-            display: block;
-            text-align: center;
-            img{
-              width: 52px;
-              height: 38px;
-            }
-          }
-        h5{
-          color: $secondary;
-        }
-        p{
-          color: $primary;
-        }
+
+    figure {
+      display: block;
+      text-align: center;
+
+      img {
+        width: 52px;
+        height: 38px;
+      }
+    }
+
+    h5 {
+      color: $secondary;
+    }
+
+    p {
+      color: $primary;
+    }
   }
-  .main-header{
+
+  .main-header {
     display: none;
   }
-  
-  
+
+
 }
-
-

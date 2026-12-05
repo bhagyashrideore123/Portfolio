@@ -200,20 +200,20 @@
 //         transform: translateY(-50%);
 //         width: 22px;
 //         height: 22px;
-//         background: url('/assets/fonts/images/icons/Check box-default.svg') no-repeat center / contain;
+//         background: url('../../../public/assets/fonts/images/icons/Check box-default.svg') no-repeat center / contain;
 //       }
 
 //       &:hover::before {
-//         background-image: url('/assets/fonts/images/icons/Check box-hovered.svg');
+//         background-image: url('../../../public/assets/fonts/images/icons/Check box-hovered.svg');
 //       }
 
 //       &.error_box::before {
-//         background-image: url('/assets/fonts/images/icons/Check box-errored.svg');
+//         background-image: url('../../../public/assets/fonts/images/icons/Check box-errored.svg');
 //       }
 //     }
 
 //     &_checkbox:checked+&_checkbox_label::before {
-//       background-image: url('/assets/fonts/images/icons/Check box-checked.svg');
+//       background-image: url('../../../public/assets/fonts/images/icons/Check box-checked.svg');
 //     }
 
 //     &_checkbox:focus-visible+&_checkbox_label::before {
@@ -269,7 +269,7 @@
 //   .contact_align_info {
 //     flex-direction: column;
 //     justify-content: flex-start;
-   
+
 //   }
 
 //   .contact_form_button {
@@ -326,7 +326,7 @@
 //   .contact_align_info {
 //     flex-direction: column;
 //     justify-content: flex-start;
-   
+
 //   }
 
 //   .contact input {
@@ -338,7 +338,7 @@
 //     max-width: 460px;
 //     min-width: 460px;
 //   }
- 
+
 //   .contact_para1 {
 //     width: 100%;
 //   }
@@ -435,7 +435,7 @@
   }
 
   input {
-    width: 100%;                       // was 440px -> now always as wide as its column
+    width: 100%; // was 440px -> now always as wide as its column
     height: 60px;
     border-radius: 30px;
     color: styles.$secondary;
@@ -464,8 +464,9 @@
     justify-content: center;
     gap: 30px;
     padding-top: 50px;
-    .contact_para{
-      p{
+
+    .contact_para {
+      p {
         line-height: 120%;
       }
     }
@@ -517,7 +518,7 @@
       gap: 20px;
       width: 100%;
 
-      > div {
+      >div {
         flex: 1 1 0;
         min-width: 0;
       }
@@ -543,13 +544,13 @@
 
     &_message_textarea {
       scrollbar-width: none;
-      width: 100%;                     // was 900px / min 900px / max 900px
+      width: 100%; // was 900px / min 900px / max 900px
       color: styles.$secondary;
       border: 1px solid styles.$button_border;
       background-color: styles.$background;
       border-radius: 30px;
       height: 164px;
-      resize: vertical;                // dragging the corner can no longer make it wider than the form
+      resize: vertical; // dragging the corner can no longer make it wider than the form
       text-indent: 25px;
       padding-top: 20px;
     }
@@ -579,8 +580,9 @@
       flex-direction: column;
       align-items: flex-start;
       gap: 8px;
-      width: 100%;                     // was 900px
+      width: 100%; // was 900px
       margin: 24px 0;
+
       a {
         color: styles.$primary;
         text-decoration: none;
@@ -608,20 +610,20 @@
         transform: translateY(-50%);
         width: 22px;
         height: 22px;
-        background: url('/assets/fonts/images/icons/Check box-default.svg') no-repeat center / contain;
+        background: url('../../../public/assets/fonts/images/icons/Check box-default.svg') no-repeat center / contain;
       }
 
       &:hover::before {
-        background-image: url('/assets/fonts/images/icons/Check box-hovered.svg');
+        background-image: url('../../../public/assets/fonts/images/icons/Check box-hovered.svg');
       }
 
       &.error_box::before {
-        background-image: url('/assets/fonts/images/icons/Check box-errored.svg');
+        background-image: url('../../../public/assets/fonts/images/icons/Check box-errored.svg');
       }
     }
 
     &_checkbox:checked+&_checkbox_label::before {
-      background-image: url('/assets/fonts/images/icons/Check box-checked.svg');
+      background-image: url('../../../public/assets/fonts/images/icons/Check box-checked.svg');
     }
 
     &_checkbox:focus-visible+&_checkbox_label::before {
@@ -636,7 +638,7 @@
 
     &_button {
       @include styles.flex-center;
-      width: 100%;                     // was 900px
+      width: 100%; // was 900px
       justify-content: flex-end;
     }
   }
@@ -682,7 +684,7 @@
   .contact_form_align_part1 {
     flex-direction: column;
 
-    > div {
+    >div {
       flex: none;
       width: 100%;
     }

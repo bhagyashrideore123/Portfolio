@@ -9,9 +9,11 @@
   background-color: styles.$background;
   color: styles.$secondary;
   font-family: Josefin Sans;
+
   &_project span {
-  color: styles.$primary;
-}
+    color: styles.$primary;
+  }
+
   h2 {
     color: styles.$primary;
     font-size: clamp(1.25rem, 2.5vw, 2rem);
@@ -20,9 +22,10 @@
     font-weight: 400;
     padding-top: 100px;
   }
+
   &_wrapper {
-      width: 100%;      
-      min-width: 0; 
+    width: 100%;
+    min-width: 0;
     max-width: 1440px;
     justify-content: center;
     @include styles.flex-center;
@@ -33,6 +36,7 @@
     @include styles.flex-center;
     justify-content: space-between;
   }
+
   &_grid {
     display: flex;
     flex-wrap: wrap;
@@ -41,6 +45,7 @@
     padding-top: 50px;
     max-width: 1440px;
   }
+
   &_card {
     position: relative;
     flex: 1 1 260px; // grow, shrink, and never go below 260px wide:flex-grow: 1; flex-shrink: 1; flex-basis: 260px:
@@ -55,7 +60,7 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: url('/assets/fonts/images/icons/mySkillsBack.svg') no-repeat center / contain;
+      background: url('../../../public/assets/fonts/images/icons/mySkillsBack.svg') no-repeat center / contain;
       opacity: 1;
     }
 
@@ -63,7 +68,8 @@
       &::before {
         display: none;
       }
-      background: url('/assets/fonts/images/icons/aboutmeHoverBack.svg') no-repeat center / contain;
+
+      background: url('../../../public/assets/fonts/images/icons/aboutmeHoverBack.svg') no-repeat center / contain;
     }
   }
 
@@ -78,47 +84,51 @@
     h3 {
       font-size: clamp(1.1rem, 1.6vw, 1.4rem);
     }
+
     blockquote {
       font-size: clamp(0.8rem, 1vw, 0.95rem);
       line-height: 1.5;
     }
+
     a {
       text-decoration: underline;
       font-size: 0.85rem;
       color: styles.$primary;
     }
   }
+
   @media (max-width: 1024px) {
-  
-      h2{
-        padding: 80px 20px 20px;
-        margin-bottom: unset;
+
+    h2 {
+      padding: 80px 20px 20px;
+      margin-bottom: unset;
+    }
+
+    &_grid {
+      width: 100%; // the column wrapper centers its children, so the grid needs a full width to scroll
+      box-sizing: border-box;
+      flex-wrap: nowrap; // one row instead of stacking
+      justify-content: flex-start; // cards start at the left, like Figma
+      gap: 16px;
+      padding: 24px 16px; // 16px at the left edge, like Figma
+      overflow-x: auto; // swipe sideways
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 16px;
+      scrollbar-width: none; // Figma shows no scrollbar
+
+      &::-webkit-scrollbar {
+        display: none;
       }
-    
-  &_grid {
-    width: 100%;                  // the column wrapper centers its children, so the grid needs a full width to scroll
-    box-sizing: border-box;
-    flex-wrap: nowrap;            // one row instead of stacking
-    justify-content: flex-start;  // cards start at the left, like Figma
-    gap: 16px;
-    padding: 24px 16px;           // 16px at the left edge, like Figma
-    overflow-x: auto;             // swipe sideways
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: 16px;
-    scrollbar-width: none;        // Figma shows no scrollbar
-    &::-webkit-scrollbar {
-      display: none;
+    }
+
+    &_card {
+      flex: 0 0 min(300px, 78vw); // fixed card width; at 78vw the next card peeks in
+      scroll-snap-align: start; // a swipe stops with a card at the left edge
+    }
+
+    &_content {
+      width: 76%;
+      text-align: center; // Figma mobile text is left-aligned
     }
   }
-
-  &_card {
-    flex: 0 0 min(300px, 78vw);   // fixed card width; at 78vw the next card peeks in
-    scroll-snap-align: start;     // a swipe stops with a card at the left edge
-  }
-
-  &_content {
-    width: 76%;
-    text-align: center;             // Figma mobile text is left-aligned
-  }
-}
 }
