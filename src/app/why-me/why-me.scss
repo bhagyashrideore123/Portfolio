@@ -19,24 +19,24 @@
   &_blocks {
     display: flex;
     align-items: flex-start;
-    justify-content: center;
-    gap: clamp(32px, 6vw, 100px);
+    justify-content: center;                
+    gap: clamp(20px, 3.6vw, 52px);           
     margin-top: clamp(40px, 6vw, 80px);
   }
 
   &_text {
-    flex: 1 1 0;
+    flex: 0 1 auto;
     min-width: 0;
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: clamp(12px, 2vw, 24px);
-    font-size: clamp(1.25rem, 2.5vw, 1.8rem);
+    justify-content: flex-start;
+    gap: clamp(10px, 1.1vw, 16px);
+    font-size: clamp(1.1rem, 1.67vw, 1.5rem);
   }
 
   &_img {
     flex-shrink: 0;
-    width: clamp(48px, 6vw, 80px);
+    width: clamp(40px, 3.9vw, 56px);
     height: auto;
   }
 
@@ -45,7 +45,7 @@
   }
 
   &_text_btn {
-    flex: 0 1 clamp(260px, 36vw, 460px);
+    flex: 0 1 clamp(260px, 48vw, 690px);   
     min-width: 0;
     display: flex;
     flex-direction: column;
@@ -55,7 +55,7 @@
     p {
       width: 100%;
       text-align: left;
-      font-size: clamp(1rem, 1.25vw, 1.25rem);
+      font-size: clamp(1rem, 1.25vw, 1.125rem);
       line-height: 1.5;
     }
   }
@@ -93,6 +93,15 @@
   .whyme_text_btn {
     flex: none;
     width: 100%;
+  }
+
+  .whyme_text {
+    justify-content: center;
+    font-size: clamp(1.25rem, 5vw, 1.5rem);
+  }
+
+  .whyme_img {
+    width: clamp(48px, 12vw, 64px);
   }
 
   .whyme_text_btn {

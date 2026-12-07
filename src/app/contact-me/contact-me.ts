@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { AbstractControl, FormBuilder, FormControl, FormGroup, ReactiveFormsModule, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { TranslateDirective, TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 
@@ -14,7 +14,7 @@ export function noLeadingSpaceValidator(): ValidatorFn {
 }
 
 @Component({
-  imports: [ReactiveFormsModule,TranslatePipe, TranslateDirective],
+  imports: [ReactiveFormsModule, TranslatePipe, TranslateDirective, RouterLink],
   selector: 'app-contact-me',
   styleUrl: './contact-me.scss',
   templateUrl: './contact-me.html',
