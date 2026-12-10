@@ -1,11 +1,10 @@
-@use '../../../public/assets/styles';   // use the same @use line as in your legal-notice.scss (count the ../ for your folder)
+@use '../../../../public/assets/styles';   
 
 .privacy {
   display: flex;
   justify-content: center;
   width: 100%;
   box-sizing: border-box;
-  // same top space as your other sections, so the fixed header never covers the title
   padding: clamp(115px, 9vw, 140px) clamp(20px, 5vw, 80px) clamp(32px, 5vw, 80px);
   background-color: styles.$background;
   color: styles.$secondary;
@@ -30,7 +29,7 @@
   }
 
   h3 {
-    margin: 28px 0 8px;
+    margin: 24px 0 8px;
     font-size: clamp(1.1rem, 1.6vw, 1.3rem);
   }
 
@@ -54,18 +53,20 @@
   }
 
   a,
-  p {
-    overflow-wrap: anywhere;      // long links never push the page wider than the screen
+  p,
+  li,
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: anywhere;      
   }
 
   a {
     color: styles.$primary;
   }
 
-  // the placeholders you have to replace: yellow, so you cannot forget them
-  mark {
-    padding: 0 4px;
-    background-color: #ffe066;
-    color: #000;
+  &_date {
+    margin-top: clamp(32px, 4vw, 56px);
+    opacity: 0.8;
   }
 }

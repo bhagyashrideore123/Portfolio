@@ -48,6 +48,8 @@
     "title": "Need a teamplayer? Here’s what my colleagues say about me"
   },
     "contact": {
+      "sent_success": "Thank you! Your message was sent.",
+"sent_error": "Sorry, your message could not be sent. Please try again later or write to me by e-mail.",
     "contact_para":"Have a project in mind or a role to fill? As a Frontend Developer with 4 years of experience, I specialize in turning complex ideas into smooth, modern web applications using Angular, React, JavaScript, HTML, and SCSS. Reach out for full-time frontend roles, freelance work, or team collaborations—I’d love to add value to your next project.",
     "project":"Project",
     "linkedin":"Linked In Profile",
@@ -105,5 +107,41 @@
     "rights1":" Aside from the design owned by ",
     "rights2":", we, the listed students, retain all proprietary rights in ",
     "rights3":", including any associated copyrighted material, trademarks, and other proprietary information."
-}
+},
+"privacy": {
+    "title": "Privacy Policy",
+    "s1_title": "1. An overview of data protection",
+    "s1_general_title": "General information",
+    "s1_general_text": "The following gives a simple overview of what happens to your personal information when you visit this website. Personal information is any data with which you could be personally identified.",
+    "s1_resp_title": "Who is responsible?",
+    "s1_resp_pre": "The person named in the",
+    "legal_link": "Legal Notice",
+    "s1_resp_post": "is responsible for the data processing on this website.",
+    "s2_title": "2. Hosting",
+    "s2_text_1": "I host my portfolio at netcup GmbH, Emmy-Noether-Straße 10, 76131 Karlsruhe, Germany. The personal data collected on this website is stored on the servers of the hosting provider. This may include IP addresses, contact requests, metadata, and communications.",
+    "s2_text_2": "When you visit this website, the hosting provider automatically stores server log files, for example your IP address, the date and time of the request, the requested page, the HTTP status code, the referrer URL, and your browser type and operating system. The log files are stored for a maximum of 14 days. The legal basis is my legitimate interest in a secure and reliable website (Art. 6(1)(f) GDPR).",
+    "s2_text_3": "I have concluded a data processing agreement with netcup. This is a contract required by data protection law. It ensures that netcup processes the personal data of the website visitors only according to my instructions and in line with the GDPR.",
+    "s2_more_pre": "You can find more information in the privacy policy of netcup:",
+    "s3_title": "3. Contact form",
+    "s3_text_1": "If you send me an inquiry via the contact form, I collect only your name, your e-mail address and your message. I use this data only to answer your inquiry and for follow-up questions. I do not use it for anything else, such as advertising or newsletters, and I do not pass it on to third parties, except to the service providers named below that are needed to deliver the e-mail.",
+    "s3_text_2": "The contact form sends this data by a script on my web server to my e-mail inbox. The script does not save the data on the web server or in a database. The e-mail is sent through the mail server of my hosting provider netcup and delivered to my mailbox at my e-mail provider WEB.DE (1&1 Mail & Media GmbH, Brauerstr. 48, 76135 Karlsruhe, Germany). netcup keeps connection data of the dispatch (not the content of your message) for a maximum of 14 days.",
+    "s3_text_3": "Providing this data is voluntary, but without it I cannot answer your message.",
+    "s3_text_4": "I keep your message only as long as it is needed to answer your inquiry. After that I delete it, unless a legal retention duty applies. You can also ask me at any time to delete it.",
+    "s3_text_5": "The legal basis is my legitimate interest in answering your inquiry (Art. 6(1)(f) GDPR) or, if your inquiry is about a contract, Art. 6(1)(b) GDPR.",
+    "s4_title": "4. Your rights regarding your data",
+    "s4_text_1": "You have the right at any time to request free information about your stored personal data, its origin, recipients, and the purpose of its collection. You also have the right to request the correction or deletion of this data.",
+    "s4_text_2": "You also have the right to:",
+    "s4_li_1": "request the restriction of the processing of your data;",
+    "s4_li_2": "receive your data in a common, machine-readable format (data portability);",
+    "s4_li_3": "withdraw a given consent at any time with effect for the future;",
+    "s4_li_4": "object at any time, for reasons arising from your particular situation, to the processing of your data where it is based on Art. 6(1)(f) GDPR (Art. 21 GDPR).",
+    "s4_text_3": "You also have the right to complain to a data protection supervisory authority. The authority responsible for me is the Bavarian State Office for Data Protection Supervision (BayLDA).",
+    "s5_title": "5. Contact",
+    "s5_pre": "If you have any questions regarding data protection, please feel free to reach out via the",
+    "s5_contact_link": "contact form",
+    "s5_mid": "on this website or use the details in the",
+    "s5_post": ".",
+    "date_label": "Date:",
+    "date_value": "December 10, 2026"
+  }
 }

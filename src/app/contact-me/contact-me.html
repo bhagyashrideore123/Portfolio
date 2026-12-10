@@ -95,16 +95,22 @@
             <div class="contact_form_flexCheckdbox">
             <input class="contact_form_checkbox" type="checkbox" id="policycheck" formControlName="policycheck">
             <label for="policycheck" class="contact_form_checkbox_label" [class.error_box]="showPolicyError">
-                {{'contact.privacy1'|translate}}<a href="privacy-policy">{{'contact.privacy2'|translate}}</a>{{'contact.privacy3'|translate}}
+                {{'contact.privacy1'|translate}}<a routerLink="/privacy-policy">{{'contact.privacy2'|translate}}</a>{{'contact.privacy3'|translate}}
             </label>
 
     @if (showPolicyError) {
         <span class="error stdError contact_form_checkbox_error">{{'contact.errorPOlicy'|translate}}</span>
     }
 </div>
+            @if (sentForm) {
+            <div class="contact_form_status">{{'contact.sent_success'|translate}}</div>
+            }
+            @if (mailError) {
+            <div class="contact_form_status error stdError">{{'contact.sent_error'|translate}}</div>
+            }
 
             <div class="contact_form_button">
-                <button [disabled]="userForm.invalid" class="contact_form_sent_Btn"
+                <button [disabled]="userForm.invalid || sending" class="contact_form_sent_Btn"
                     type="submit">{{'contact.send'|translate}}</button>
             </div>
 

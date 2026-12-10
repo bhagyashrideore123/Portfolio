@@ -12,7 +12,7 @@ header("Content-Type: application/json; charset=utf-8");
 // ------------------------------------------------------------
 
 // >>> DEINE EMAIL HIER EINTRAGEN <<<
-$siteEmail = "deore.bhagyashri28@web.de";
+$siteEmail = "contact@deore-bhagyashri.de";
 
 switch ($_SERVER['REQUEST_METHOD']) {
 
