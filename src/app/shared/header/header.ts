@@ -21,5 +21,11 @@ export class Header {
 
   useLanguage(language: string): void {
     this.translate.use(language);
+    if(language === "en")
+    {
+this.activeLang == "en"
+    }else{
+this.activeLang == "de"
+    }
   }
 }
