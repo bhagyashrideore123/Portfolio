@@ -169,7 +169,8 @@
     height: clamp(320px, calc(155px + 51.56vw), 683px);
   }
   .hero_scroll-down    { margin-top: 30px; }
-  .hero_wrapper_back_image {
+  .hero_wrapper_back_image,
+  .hero_wrapper_back_image:hover {
     background-image: url('../../../public/assets/fonts/images/photo/mobile view image.svg');
   }
 }

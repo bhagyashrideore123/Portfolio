@@ -23,9 +23,9 @@ export class Header {
     this.translate.use(language);
     if(language === "en")
     {
-this.activeLang == "en"
+    this.activeLang = "en"
     }else{
-this.activeLang == "de"
+    this.activeLang = "de"
     }
   }
 }

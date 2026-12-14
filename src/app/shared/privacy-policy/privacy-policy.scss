@@ -20,6 +20,7 @@
     margin-bottom: clamp(24px, 3vw, 40px);
     color: styles.$primary;
     font-size: clamp(2rem, 4vw, 3rem);
+    
   }
 
   h2 {
@@ -68,5 +69,23 @@
   &_date {
     margin-top: clamp(32px, 4vw, 56px);
     opacity: 0.8;
+  }
+   &_back {
+    display: none;              
+    margin-bottom: 16px;
+    cursor: pointer;
+  }
+}
+
+@media screen and (max-width: 1024px) {
+  .privacy {
+    padding: 120px clamp(20px, 5vw, 60px) 180px;  
+    h1{
+      text-align: left;
+    } 
+  }
+
+  .privacy_back {
+    display: inline-block;
   }
 }
