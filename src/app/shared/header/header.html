@@ -1,6 +1,7 @@
-
+<!-- Desktop header: logo, links to the sections and language switch -->
 <div class="main-header">
     <div class="main-header_wrapper">
+        <!-- Logo: a click goes to the home page -->
         <figure routerLink="/">
             <img src="assets/fonts/images/icons/LogoDark.svg" alt="Logo icon">
             <figcaption class="flex_text_logo">
@@ -9,6 +10,7 @@
             </figcaption>
         </figure>
 
+        <!-- Links to the sections: the clicked link gets the class "active" -->
         <div class="main-header_headerMenu_item main-header_flex">
             <a href="#why-me" class="main-header_link"  [class.active]="activeLink === 'why-me'" (click)="activeLink = 'why-me'">
             {{'header.why-me' | translate}}</a>
@@ -21,6 +23,7 @@
 
         </div>
         <div>
+            <!-- Language switch: DE / EN, the chosen language gets the class "active" -->
             <div class="main-header_lang">
                 <span (click)="useLanguage('de')" class="main-header_active"  [class.active]="activeLang === 'de'">{{german}}</span>
                 <span (click)="useLanguage('en')" class="main-header_active" [class.active]="activeLang === 'en'"> {{english}}</span>
@@ -28,6 +31,7 @@
         </div>
     </div>
 </div>
+<!-- Mobile header (up to 1024px): logo and burger button -->
 <div class="mobile-header">
                 <figure>
                     <img src="assets/fonts/images/icons/LogoLight.svg" alt="Logo icon" class="hero-logo">
@@ -36,6 +40,7 @@
                         <p class="logoTxt">{{'hero.logoRole'|translate}}</p>
                     </figcaption>
                 </figure>
+            <!-- Burger button: opens and closes the mobile menu, the icon changes with it -->
             <button type="button" class="removeDefaultStyle" (click)="menu.toggle()"
                 [attr.aria-label]="menu.isOpen() ? 'Close menu' : 'Open menu'">
                 @if (menu.isOpen()) {

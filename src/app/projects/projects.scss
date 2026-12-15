@@ -1,11 +1,13 @@
 @use '../../../public/assets/styles';
 
+/** Component host: centers the section. */
 :host {
   font-family: Josefin Sans;
   display: flex;
   justify-content: center;
 }
 
+/** Projects section: centered column on the dark background. */
 .projects {
   @include styles.flex-center;
   width: 100%;
@@ -15,6 +17,7 @@
   background-color: styles.$background;
   padding: clamp(64px, 9vw, 115px) clamp(16px, 4vw, 32px) 60px; 
 
+  /** List items of the project description, with a bullet image in front. */
   li {
     list-style: none;
     position: relative;
@@ -29,6 +32,7 @@
     }
   }
 
+  /** Bullet image in front of each list item. */
   li::before {
     content: '';
     position: absolute;
@@ -41,21 +45,25 @@
     background-repeat: no-repeat;
   }
 
+  /** Content column, maximum 1440px wide. */
   .wrapper {
     width: 100%; 
     max-width: 1440px;
   }
+  /** Tab container. */
   [ngTabs] {
     overflow: hidden;
     width: 100%;
     padding-top: clamp(32px, 6vw, 80px); 
   }
+  /** Row with the tab titles. */
   [ngTabList] {
     padding: 0;
     display: flex;
     list-style: none;
     position: relative;
   }
+  /** One tab title. */
   [ngTab] {
     flex: 1;
     outline: none;
@@ -65,14 +73,17 @@
     color: styles.$primary;
     font-size: clamp(14px, calc(10px + 1.4vw), 30px); 
   }
+  /** Focus outline of a tab that is not selected. */
   [ngTab][aria-selected='false']:focus {
     color: styles.$primary;
     outline-offset: -8px;
     border-radius: 0.7rem;
   }
+  /** Tab title turns light on hover. */
   [ngTab]:hover {
     color: styles.$secondary;
   }
+  /** Selected tab: light text and the same background as the panel. */
   [ngTab][aria-selected='true'] {
     color: styles.$secondary;
     background-color: styles.$projects_background;
@@ -80,11 +91,13 @@
     border-top-right-radius: 2rem;
   }
 
+  /** Both project panels stand next to each other (200% wide). The selected panel slides into view. */
   .sliding-window {
       width: 200%;
   display: flex;
   transition: transform 0.2s ease-in-out;
 
+  /** One project: description on the left, technologies, picture and buttons on the right. */
   .information {
     @include styles.flex-center;
     justify-content: space-between;
@@ -92,15 +105,18 @@
     padding: 0 clamp(4px, 3vw, 3rem);
   }                                     
 
+  /** Description list takes the free space. */
   .information > ul {                    
     flex: 1 1 0;
     min-width: 0;
   }
 
+  /** Name, technologies and duration for phones (hidden on larger screens). */
   .information_mobileHeader {            
     display: none;
   }
 
+    /** Right column: technologies, picture and buttons. */
     .information_project {
       @include styles.flex-center;
         flex-direction: column;
@@ -121,10 +137,12 @@
         gap: 16px 30px;
       }
     }
+    /** Size of a technology logo. */
     .logo {
       width: 32px;
       height: 36px;
     }
+    /** Project picture. */
     .project1 {
       width: 450px;
       max-width: 100%; 
@@ -134,6 +152,7 @@
     }
   }
 
+  /** Panel with the project content (each panel is half of the sliding window). */
   [ngTabPanel] {
     flex: 0 0 50%;
     min-width: 0; 
@@ -143,17 +162,21 @@
     background-color: styles.$projects_background;
   }
 
+  /** First tab selected: the window shows the first project. */
   [ngTabList]:has([ngTab]:nth-child(1)[aria-selected='true']) ~ .sliding-window {
     transform: translateX(0);
   }
+  /** Second tab selected: the window slides to the second project. */
   [ngTabList]:has([ngTab]:nth-child(2)[aria-selected='true']) ~ .sliding-window {
     transform: translateX(-50%);
   }
+  /** Focus outline of a panel. */
   [ngTabPanel]:focus {
     outline-offset: -4px;
     border-radius: 0.5rem;
   }
 
+  /** Up to 1024px: description and project info are stacked. */
   @media (max-width: 1024px) {
     .sliding-window .information {
       flex-direction: column;
@@ -169,6 +192,7 @@
   }
 
   
+ /** Up to 768px (phones): project name first, then picture, description and buttons. */
  @media (max-width: 768px) {
   [ngTabPanel] {
     border-radius: 0 0 2rem 2rem;

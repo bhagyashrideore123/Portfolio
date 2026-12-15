@@ -1,5 +1,6 @@
 @use '../../../public/assets/styles';
 
+/** "Why me" section: content centered on the dark background. The top padding keeps the title below the header. */
 .whyme {
   display: flex;
   justify-content: center;
@@ -10,12 +11,14 @@
   color: styles.$secondary;
   font-family: 'Josefin Sans', sans-serif;
 
+  /** Content column, maximum 1440px wide, text centered. */
   &_wrapper {
     width: 100%;
     max-width: 1440px;
     text-align: center;
   }
 
+  /** Row with the left and the right block, centered. */
   &_blocks {
     display: flex;
     align-items: flex-start;
@@ -24,6 +27,7 @@
     margin-top: clamp(40px, 6vw, 80px);
   }
 
+  /** Left block: icon and text next to each other. */
   &_text {
     flex: 0 1 auto;
     min-width: 0;
@@ -34,16 +38,19 @@
     font-size: clamp(1.1rem, 1.67vw, 1.5rem);
   }
 
+  /** Icon next to the text. */
   &_img {
     flex-shrink: 0;
     width: clamp(40px, 3.9vw, 56px);
     height: auto;
   }
 
+  /** Highlighted words in the primary color. */
   &_text-color {
     color: styles.$primary;
   }
 
+  /** Right block: text with the button below it, aligned to the right. */
   &_text_btn {
     flex: 0 1 clamp(260px, 48vw, 690px);   
     min-width: 0;
@@ -60,6 +67,7 @@
     }
   }
 
+  /** Outlined "Let's talk" button that jumps to the contact section. */
   &_letsTalk {
     display: inline-block;
     padding: 13px 30px;
@@ -73,16 +81,19 @@
     transition: background-color 0.3s ease;
   }
 
+  /** Button background changes on hover. */
   &_letsTalk:hover {
     background-color: styles.$button_hover;
   }
 
+  /** Visible outline when the button is reached with the keyboard. */
   &_letsTalk:focus-visible {
     outline: 2px solid styles.$primary;
     outline-offset: 3px;
   }
 }
 
+/** Up to 768px: the blocks are stacked and centered, and the button is hidden. */
 @media screen and (max-width: 768px) {
   .whyme_blocks {
     flex-direction: column;

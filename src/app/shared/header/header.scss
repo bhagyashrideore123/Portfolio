@@ -1,15 +1,12 @@
 @use '../../../../public/assets/styles' as *;
 
-
-
-
+// Desktop header: stays at the top of the page while scrolling (hidden up to 1024px, see below)
 .main-header {
   @include flex-center;
   position: sticky;
   top: 0;
   flex: 1;
   z-index: 10;
-  // gap: 197px;
   cursor: pointer;
   height: 104px;
   justify-content: center;
@@ -19,6 +16,7 @@
   background-color: $header_footer_back;
 
 
+  // Logo with name and role
   figure {
     @include flex-center;
     justify-content: center;
@@ -43,6 +41,7 @@
     }
   }
 
+  // Row with logo, links and language switch
   &_wrapper {
     @include flex-center;
     max-width: 1440px;
@@ -50,15 +49,16 @@
     width: 100%;
   }
 
+  // Logo size
   &_logo {
     width: 58px;
     height: 72px;
   }
 
+  // Container of the menu links
   &_headerMenu_item {
     @include flex-center;
     flex-direction: row;
-    // gap: 60px;
     color: $background;
     width: 100%;
     justify-content: space-evenly;
@@ -68,10 +68,12 @@
     font-weight: 500;
   }
 
+  // Links turn light on hover
   a:hover {
     color: $secondary;
   }
 
+  // Look of a menu link and of a language button
   &_link,
   &_lang span {
     padding: 4px 14px;
@@ -85,6 +87,7 @@
     cursor: pointer;
   }
 
+  // Hover and active state: light text and a background image
   &_link:hover,
   &_link.active,
   &_lang span:hover,
@@ -93,17 +96,19 @@
     background-image: url('../../../../public/assets/fonts/images/icons/Active_Background_Menu.svg');
   }
 
+  // Language switch: DE and EN next to each other
   &_lang {
     display: flex;
-    // gap: 8px;
   }
 }
 
+// Mobile header: hidden on desktop
 .mobile-header {
   display: none;
 }
 
 
+// Mobile and tablet (up to 1024px): the mobile header is fixed at the top, the desktop header is hidden
 @media screen and (max-width: 1024px) {
 
   .mobile-header {
@@ -120,6 +125,7 @@
     box-sizing: border-box;
     box-shadow: 5px 5px 15px 0px rgba(0, 0, 0, 0.20);
 
+    // Burger button without the default button look
     .removeDefaultStyle {
       background: none;
       color: inherit;
@@ -130,6 +136,7 @@
       outline: inherit;
     }
 
+    // Logo in the mobile header
     figure {
       display: block;
       text-align: center;

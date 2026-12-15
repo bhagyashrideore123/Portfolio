@@ -1,29 +1,11 @@
-<!-- <div class="whyme" id="why-me">
-<article class="whyme_wrapper" >
-    <h1>Why me</h1>
-    <div class="whyme_blocks">
-        <div class="whyme_text">
-            <img class="whyme_img" src="assets/fonts/images/icons/Icon Remote (1).svg" alt="icon_for_remote_work">
-            <p><span class="whyme_text-color">{{'why_me.block_1'|translate}}</span>{{'why_me.block_1.1'|translate}}<span class="whyme_text-color">...|</span></p>
-        </div>
-        <div class="whyme_text_btn">
-            <p>
-                {{'why_me.block_2'|translate}}</p>
-
-            <a href="#contact"><button class="whyme_letsTalk">{{'why_me.button'|translate}}</button></a>
-
-        </div>
-    </div>
-
-
-</article>
-</div> -->
-
+<!-- "Why me" section: title, a short text with an icon, a second text and a button to the contact section. -->
 <section class="whyme" id="why-me">
     <div class="whyme_wrapper">
         <h1>{{ 'header.why-me' | translate }}</h1>
 
+        <!-- Two blocks next to each other (stacked on small screens). -->
         <div class="whyme_blocks">
+            <!-- Left block: icon and highlighted text. -->
             <div class="whyme_text">
                 <img class="whyme_img" src="assets/fonts/images/icons/Icon Remote (1).svg" alt="">
                 <p><span
@@ -31,6 +13,7 @@
                         class="whyme_text-color">...|</span></p>
             </div>
 
+            <!-- Right block: text and the button to the contact section (the button is hidden up to 768px). -->
             <div class="whyme_text_btn">
                 <p>{{'why_me.block_2'|translate}}</p>
                 <a class="whyme_letsTalk" href="#contact">{{'why_me.button'|translate}}</a>

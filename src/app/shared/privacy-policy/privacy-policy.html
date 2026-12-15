@@ -1,9 +1,13 @@
+<!-- Header of the website -->
 <app-header></app-header>
+<!-- Privacy policy page -->
 <section class="privacy" id="privacy-policy">
   <div class="privacy_wrapper">
+  <!-- Back arrow to the home page (shown in the mobile view only) -->
   <a class="privacy_back" routerLink="/" aria-label="Back to home"><img src="assets/fonts/images/icons/Arrow Up.svg" alt="arrow"></a>
     <h1>{{ 'privacy.title' | translate }}</h1>
 
+    <!-- Chapter 1: contact details of the person responsible (name, address, e-mail) -->
     <h2>{{ 'privacy.s1_title' | translate }}</h2>
     <p>{{ 'privacy.s1_text' | translate }}</p>
     <p>
@@ -13,6 +17,7 @@
       {{ 'privacy.email_label' | translate }} <a href="mailto:contact@deore-bhagyashri.de">contact@deore-bhagyashri.de</a>
     </p>
 
+    <!-- Chapters 2 to 9: titles and texts come from the translation files -->
     <h2>{{ 'privacy.s2_title' | translate }}</h2>
     <p>{{ 'privacy.s2_text' | translate }}</p>
 
@@ -38,6 +43,7 @@
     <h2>{{ 'privacy.s9_title' | translate }}</h2>
     <p>{{ 'privacy.s9_text' | translate }}</p>
 
+    <!-- Date of the privacy policy -->
     <p class="privacy_date">{{ 'privacy.date_label' | translate }} {{ 'privacy.date_value' | translate }}</p>
   </div>
 </section>

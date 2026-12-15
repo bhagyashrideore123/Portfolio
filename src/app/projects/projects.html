@@ -1,11 +1,15 @@
+<!-- Projects section: one tab for each project. -->
 <div class="projects" id="projects">
     <h1>{{'My_projects.title'|translate}}</h1>
+    <!-- Tab container (Angular Aria tabs). -->
     <div class="wrapper" ngTabs>
 
+        <!-- Tab titles: the selected tab decides which project is shown. -->
         <div ngTabList selectionMode="follow" selectedTab="project1">
             <div class="paddingClass" ngTab value="project1">1. El Pollo Loco</div>
             <div class="paddingClass" ngTab value="project2">2. Join</div>
         </div>
+        <!-- Both projects stand next to each other, the selected one slides into view. -->
         <div class="sliding-window">
 
             <!-- project 1 -->
@@ -20,6 +24,7 @@
                         <p>{{'My_projects.duration1'|translate}}</p>
                     </div>
 
+                    <!-- Description: about the project, how it was organised and what was learned. -->
                     <ul>
                         <li>{{'My_projects.about1'|translate}} &nbsp; <span class="information_duration">{{'My_projects.duration1'|translate}}</span><br>
                             <p>{{'My_projects.about1_text'|translate}}</p>
@@ -31,6 +36,7 @@
                             <p>{{'My_projects.lerned1_text'| translate}}</p>
                         </li>
                     </ul>
+                    <!-- Technologies, picture and buttons (live version and GitHub). -->
                     <div class="information_project">
                         <p>{{'My_projects.technologies'| translate}}</p>
                         <div class="information_project_logo">
@@ -61,6 +67,7 @@
                             <p>{{'My_projects.duration2'|translate}}</p>
                         </div>
 
+                        <!-- Description: about the project, how it was organised and the group experience. -->
                         <ul>
                             <li>{{'My_projects.about2'|translate}} &nbsp; <span class="information_duration">{{'My_projects.duration2'|translate}}</span><br>
                                 <p>{{'My_projects.about2_text'| translate}}</p>
@@ -72,6 +79,7 @@
                                 <p>{{'My_projects.groupExp2_text'| translate}}</p>
                             </li>
                         </ul>
+                        <!-- Technologies, picture and buttons (live version and GitHub). -->
                         <div class="information_project">
                             <p>{{'My_projects.technologies'| translate}}</p>
                             <div class="information_project_logo">
