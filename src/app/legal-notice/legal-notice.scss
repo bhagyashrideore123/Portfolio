@@ -1,5 +1,6 @@
 @use '../../../public/assets/styles';
 
+/** Legal notice page: dark background, at least as high as the screen. The padding keeps the text away from the edges (see the media queries below for small screens). */
 .main_legalNotice {
   @include styles.flex-center;
   align-items: left;
@@ -11,9 +12,11 @@
   padding: 60px 200px;
   color: styles.$secondary;
   gap: 16px;
+/** Back arrow shows the pointer cursor. */
 .imgClass{
   cursor: pointer;
 }
+  /** Text column, maximum 1440px wide, content aligned to the left. */
   .wrapper {
     @include styles.flex-center;
     flex-direction: column;
@@ -22,13 +25,17 @@
     width: 100%;
     gap: 16px;
   }
+  /** Text styles of the legal notice. */
   &_legal-notice {
+    /** Extra space above the last two lines. */
     .textSpace {
       padding-top: 20px;
     }
+    /** Address list. */
     ul {
       padding-left: 17px;
     }
+    /** Links: no underline, same color as the text. */
     a {
       text-decoration: none;
       color: styles.$secondary;
@@ -37,17 +44,21 @@
     font-style: regular;
     line-height: 120%;
 
+    /** Page title in the primary color. */
     h1 {
       color: styles.$primary;
       font-size: 2.2rem;
     }
+    /** Section titles in the primary color. */
     h2 {
       color: styles.$primary;
       font-size: 1.2rem;
     }
+    /** Paragraph text. */
     p {
       color: styles.$secondary;
     }
+    /** Highlighted words ("Portfolio", "DA") in the primary color. */
     section {
       .textColor {
         color: styles.$primary;
@@ -56,18 +67,21 @@
   }
 }
 
+/** Up to 1024px: less side padding. The bottom padding leaves space for the fixed footer. */
 @media screen and (max-width: 1024px) {
   .main_legalNotice {
     padding: 120px 60px 200px;   
   }
 }
 
+/** Up to 768px: even less side padding. */
 @media screen and (max-width: 768px) {
   .main_legalNotice {
     padding: 120px 40px 200px;
   }
 }
 
+/** Up to 480px (phones): smallest side padding. */
 @media screen and (max-width: 480px) {
   .main_legalNotice {
     padding: 120px 20px 180px;

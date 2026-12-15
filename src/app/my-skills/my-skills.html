@@ -1,29 +1,52 @@
+<!-- Main skills section with an anchor for navigation. -->
 <section class="mySkills" id="skills">
     <div class="mySkills_wrapper">
+
+        <!-- Section heading translated using ngx-translate. -->
         <h1>{{'My_Skills.title'|translate}}</h1>
 
+        <!-- Layout containing the skills grid and learning section. -->
         <div class="mySkills_layout">
+
+            <!-- Grid displaying all existing skills. -->
             <div class="mySkills_gridWrapper">
+
+                <!-- Loops through the skills array and tracks each skill by name. -->
                 @for (skill of skills; track skill.name) {
                 <div class="mySkills_item">
+
+                    <!-- Displays the skill icon and uses its name as alternative text. -->
                     <img [src]="skill.icon" [alt]="skill.name">
+
+                    <!-- Displays the name of the skill. -->
                     <p class="mySkills_item_name">{{ skill.name }}</p>
                 </div>
                 }
             </div>
 
+            <!-- Circular section highlighting technologies currently being learned. -->
             <div class="mySkills_circle">
                 <div class="mySkills_circle_text">
+
+                    <!-- Translated heading for the learning section. -->
                     <p class="mySkills_LHeading">{{'My_Skills.lerning'|translate}}</p>
 
+                    <!-- Translated description of the learning section. -->
                     <p class="mySkills_Ltext">
                         {{'My_Skills.lerning_text'|translate}}
                     </p>
 
+                    <!-- Container for the icons of technologies currently being learned. -->
                     <div class="mySkills_LIcons">
+
+                        <!-- Loops through the learning array and tracks each item by name. -->
                         @for (item of learning; track item.name) {
                         <div class="mySkills_Litem">
+
+                            <!-- Displays the technology icon and its alternative text. -->
                             <img [src]="item.icon" [alt]="item.name">
+
+                            <!-- Displays the technology name. -->
                             <p>{{item.name}}</p>
                         </div>
                         }
@@ -32,6 +55,7 @@
             </div>
         </div>
 
+        <!-- Link that navigates to the contact section. -->
         <a href="#contact" class="mySkills_talkBtn">{{'why_me.button'|translate}}</a>
     </div>
 </section>

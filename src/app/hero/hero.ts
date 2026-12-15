@@ -5,6 +5,11 @@ import { AboutMe } from '../about-me/about-me';
 import { BurgerMenu } from '../shared/burger-menu/burger-menu';
 import { MenuService } from '../shared/menu.service';
 
+/**
+ * Hero section at the top of the home page: logo, name, role, social icons,
+ * profile image and the scroll-down arrow. On small screens the burger menu
+ * is shown on top of the profile image.
+ */
 @Component({
   imports: [RouterLink, TranslatePipe, TranslateDirective, AboutMe,BurgerMenu],
   selector: 'app-hero',
@@ -12,14 +17,29 @@ import { MenuService } from '../shared/menu.service';
   templateUrl: './hero.html',
 })
 export class Hero {
+/**
+ * Shared menu service. The template uses it to check if the mobile menu is open and to close it.
+ */
 menu = inject(MenuService);
+/**
+ * Not used in the template at the moment (the menu state comes from `menu`).
+ */
 BurgerMenu:boolean = false;
 
+/**
+ * Sets `BurgerMenu` to `true`. Not called from the template at the moment.
+ */
 setBurgerMenu()
 {
   this.BurgerMenu = true;
 }
-// runs every time the browser window is resized
+  /**
+   * Closes the mobile menu when the window gets wider than 1024px
+   * (desktop layout), so the menu does not stay open.
+   * Runs every time the browser window is resized.
+   *
+   * @param event The resize event; its target is the window.
+   */
   @HostListener('window:resize', ['$event'])
   closeMenuOnDesktop(event: Event) {
     const width = (event.target as Window).innerWidth;

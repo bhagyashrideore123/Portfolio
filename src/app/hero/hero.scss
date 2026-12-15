@@ -1,5 +1,6 @@
 @use '../../../public/assets/styles';
 
+/** Hero section: content centered on the dark background. The height fills the screen below the 104px header. */
 .hero {
   @include styles.flex-center;
   display: grid;                        
@@ -11,6 +12,7 @@
   padding: clamp(40px, 7vw, 100px) clamp(24px, 7vw, 100px) 0;   
   background-color: styles.$background;
 
+  /** Menu open: the photo is removed and the burger menu is centered in the image area. */
   &_wrapper_back_image.menu_open,
   &_wrapper_back_image.menu_open:hover {
     background-image: none;  
@@ -18,14 +20,17 @@
     justify-content: center;
     align-items: center;
   }
+  /** Invisible layer behind the open menu. A click on it closes the menu. */
   &_backdrop {
     position: fixed;
     inset: 0;
     z-index: 5;
   }
+  /** Hidden. No element with this class in hero.html at the moment. */
   &_logo_responsive{
     display: none;
   }
+  /** Row with the photo on the left and the text block on the right, maximum 1440px wide. */
   &_wrapper {
     @include styles.flex-center;
     align-items: stretch;                 
@@ -33,6 +38,7 @@
     width: 100%;
     max-width: 1440px;
 
+    /** Profile photo as background image. It takes the same width as the text block. */
     &_back_image {
       flex: 1 1 0;                       
       min-width: 0;                       
@@ -43,32 +49,38 @@
       background-size: contain;
       transition: all 0.5s ease-in-out;
     }
+    /** Photo changes on hover. */
     &_back_image:hover {
       background-image: url('../../../public/assets/fonts/images/photo/avatar-default.svg');
     }
   }
+  /** Image size. No element with this class in hero.html at the moment. */
   &_img {
     width: 66px;
     height: 73px;
   }
  
+  /** Name: the size grows with the screen width. */
   h1 {
    font-size: clamp(2rem, 6.1vw, 5.5rem);   
     font-weight: 400;
     color: styles.$secondary;
   }
+  /** Small name next to the logo. */
   h5 {
     color: styles.$secondary;
     font-weight: 400;
     font-size: 1rem;
     font-family: Anta;
   }
+  /** Role text. */
   p {
     color: styles.$secondary;
     font-size: clamp(1.25rem, 2.5vw, 2.5rem);
     font-family: Anta;
   }
 
+  /** Logo with name and role, centered. The logo grows slightly on hover. */
   figure {
     @include styles.flex-center;
     justify-content: center;
@@ -82,15 +94,18 @@
       transform: scaleX(1.2);
     }
   }
+  /** Top row with the logo. */
   &_row_align {
     @include styles.flex-center;
     flex-direction: row;
     justify-content: center;
     width: 100%;
+    /** Role text under the logo in the primary color. */
     .logoTxt {
       font-size: 1rem;
       color: styles.$primary;
     }
+    /** Name and role under each other, centered. */
     .flex_text_logo {
       display: flex;
       justify-content: center;
@@ -98,6 +113,7 @@
       align-items: center;
     }
   }
+  /** Social icons in a column at the top right. */
   &_social-icons {
     @include styles.flex-center;
     flex-direction: column;
@@ -107,29 +123,35 @@
     position: absolute;
     top: 0;
     right: 0;
+    /** Size of the three icons. */
     .img1 ,.img2, .img3{
       width: 30px;
       height: 30px;
     }
     
 
+    /** Mail icon changes to the blue version on hover. */
     .img1:hover {
       content: url('../../../public/assets/fonts/images/icons/mail blue.svg');
     }
+    /** GitHub icon changes on hover. */
     .img2:hover {
       content: url('../../../public/assets/fonts/images/icons/githover1.svg');
     }
+    /** LinkedIn icon changes on hover. */
     .img3:hover {
       content: url('../../../public/assets/fonts/images/icons/linkedinhoverimg.svg');
     }
     
   }
 
+  /** Scroll-down arrow with a rounded border. */
   &_scroll-down {
     padding: 10px 5px;
     border: 1px solid styles.$primary;
     border-radius: 30px;
   }
+  /** Arrow gets a background color on hover. */
   &_scroll-down:hover {
     cursor: pointer;
     padding: 10px 5px;
@@ -137,6 +159,7 @@
     background-color: styles.$button_hover;
     color: styles.$primary;
   }
+  /** Right block: logo, name, role and arrow in a column. */
   &_detail {
     @include styles.flex-center;
     flex: 1 1 0;                         
@@ -146,6 +169,7 @@
     justify-content: space-between;
     flex-direction: column;
     padding-left: clamp(16px, 7vw, 100px);   
+    /** Name and role, role text centered. */
     &-text {
       p {
         text-align: center;
@@ -156,27 +180,36 @@
     }
   }
 }
+/** Up to 1024px (tablet and phone): photo on top, text below. Logo and social icons are hidden and the mobile photo is used. */
 @media screen and (max-width: 1024px) {
+  /** Less padding on small screens. */
   .hero {
     padding: 80px 24px 40px;   
     figure { display: none; }
   }
+  /** Photo above the text. */
   .hero_wrapper        { flex-direction: column;gap: 20px; }
+  /** Hide the social icons. */
   .hero_social-icons   { display: none; }
+  /** Text block without extra spacing. */
   .hero_detail         { padding: 0; gap: unset; }
+  /** Photo height grows with the screen width. */
   .hero_wrapper_back_image {
     flex: none;
     height: clamp(320px, calc(155px + 51.56vw), 683px);
   }
+  /** Space above the arrow. */
   .hero_scroll-down    { margin-top: 30px; }
+  /** Mobile photo (also on hover). */
   .hero_wrapper_back_image,
   .hero_wrapper_back_image:hover {
     background-image: url('../../../public/assets/fonts/images/photo/mobile view image.svg');
   }
 }
 
-// ===== Desktop: screens wider than 1024px =====
+/** Desktop (wider than 1024px): fixed height, photo on the left and text on the right. */
 @media screen and (min-width: 1025px) {
+  /** Height fills the screen below the header, at least 520px. */
   .hero {
     box-sizing: border-box;
     min-height: 0;
@@ -186,19 +219,23 @@
     padding: clamp(24px, 3.5vw, 48px) clamp(24px, 7vw, 100px) 0;
   }
 
+  /** Wider maximum width on high screens, so the photo keeps its shape. */
   .hero_wrapper {
     max-width: max(1440px, calc((100dvh - 152px) * 1.76));
   }
 
+  /** Desktop photo. */
   .hero_wrapper_back_image {
     background-image: url('../../../public/assets/fonts/images/photo/avatar desktop.svg');
     background-position: center bottom;
   }
+  /** Desktop photo on hover. */
   .hero_wrapper_back_image:hover {
     background-image: url('../../../public/assets/fonts/images/photo/avatar-default_revised.svg');
     background-position: center bottom;
   }
 
+  /** Text block uses the full height and spreads its parts evenly. */
   .hero_detail {
     align-self: stretch;
     justify-content: space-evenly;
@@ -206,13 +243,16 @@
   }
 }
 
+/** Very wide screens (2200px and more): the block is centered and its height depends on the screen height. The mobile photo is used. */
 @media screen and (min-width: 2200px) {
+  /** Content centered vertically. */
   .hero {
     align-items: center;                         
     padding: 0 clamp(24px, 7vw, 100px);
   }
 
  
+  /** Photo and text in two equal columns. */
   .hero_wrapper {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -222,16 +262,19 @@
   }
 
   
+  /** Photo for very wide screens (also on hover). */
   .hero_wrapper_back_image,
   .hero_wrapper_back_image:hover {
     background-image: url('../../../public/assets/fonts/images/photo/mobile view image.svg');
     background-position: center;
   }
 
+  /** Spacing of the text block depends on the screen height. */
   .hero_detail {
     padding: clamp(40px, 11dvh, 120px) 0 24px 24px;   
   }
   
+  /** Name stays on one line. */
   .hero_detail h1 {
     white-space: nowrap;
   }

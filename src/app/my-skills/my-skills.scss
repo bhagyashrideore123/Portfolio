@@ -1,5 +1,7 @@
+// Import shared styles, mixins and variables.
 @use '../../../public/assets/styles';
 
+// Main container for the skills section.
 .mySkills {
   @include styles.flex-center;
   background-color: styles.$background;
@@ -9,16 +11,19 @@
   padding: 100px 2rem 60px;
   font-family: Josefin Sans;
 
+  // Talk button is hidden by default and displayed on smaller screens.
   &_talkBtn {
     display: none;
   }
 
+  // Wrapper that limits the content width.
   &_wrapper {
     width: 100%;
     max-width: 1440px;
-    margin-top: 15px
+    margin-top: 15px;
   }
 
+  // Layout containing the skill grid and learning circle.
   &_layout {
     @include styles.flex-center;
     flex-wrap: wrap;
@@ -26,6 +31,7 @@
     margin-top: 80px;
   }
 
+  // Grid displaying the individual skills.
   &_gridWrapper {
     flex: 2 1 420px;
     max-width: 520px;
@@ -35,6 +41,7 @@
     justify-items: center;
   }
 
+  // Individual skill item with icon and name.
   &_item {
     cursor: pointer;
     @include styles.flex-center;
@@ -42,17 +49,21 @@
     gap: 0.5rem;
     text-align: center;
 
+    // Controls the size of skill icons.
     img {
       width: clamp(44px, 5vw, 64px);
     }
 
+    // Smooth transition for the hover animation.
     transition: transform .2s;
   }
 
+  // Slightly enlarges a skill item when hovered.
   &_item:hover {
     transform: scale(1.1);
   }
 
+  // Circular area highlighting currently learned technologies.
   &_circle {
     position: relative;
     flex: 1 1 300px;
@@ -63,6 +74,7 @@
     justify-content: center;
     cursor: pointer;
 
+    // Decorative background image of the circle.
     &::before {
       content: '';
       position: absolute;
@@ -71,6 +83,7 @@
       transition: all 0.3s ease-in-out;
     }
 
+    // Changes the circle background when hovered.
     &:hover::before {
       transition: all 0.3s ease-in-out;
       background-image: url('../../../public/assets/fonts/images/icons/myskills_hover.svg');
@@ -78,6 +91,7 @@
     }
   }
 
+  // Text and content positioned inside the circle.
   &_circle_text {
     position: relative;
     width: 72%;
@@ -89,6 +103,7 @@
     font-size: clamp(0.8rem, 1vw, 1rem);
   }
 
+  // Container for icons of technologies currently being learned.
   &_LIcons {
     @include styles.flex-center;
     justify-content: center;
@@ -96,50 +111,62 @@
     padding: 0.5rem 0;
   }
 
+  // Individual learning technology item.
   &_Litem {
     @include styles.flex-center;
     flex-direction: column;
     gap: 0.25rem;
 
+    // Sets the size of learning technology icons.
     img {
       width: clamp(24px, 3vw, 32px);
     }
   }
 
+  // Text describing the technologies being learned.
   &_Ltext {
     margin: 0;
     line-height: 1.5;
   }
 
+  // Adjustments for small mobile screens.
   @media (max-width: 480px) {
+    // Removes the fixed square aspect ratio.
     &_circle {
       aspect-ratio: auto;
       padding: 2.5rem 1.5rem;
     }
 
+    // Displays two skill columns on very small screens.
     &_gridWrapper {
       grid-template-columns: repeat(2, 1fr);
     }
   }
 
+  // Adjustments for screens up to 800px wide.
   @media (max-width: 800px) {
+    // Displays three skill columns on smaller screens.
     &_gridWrapper {
       grid-template-columns: repeat(3, 1fr);
       max-width: 100%;
     }
   }
 
+  // Mobile layout adjustments for screens up to 600px wide.
   @media (max-width: 600px) {
+    // Centers the content vertically.
     &_wrapper {
       @include styles.flex-center;
       flex-direction: column;
     }
 
+    // Stacks the skill grid and learning section.
     &_layout {
       flex-direction: column;
       gap: 2.5rem;
     }
 
+    // Centers the skill items and allows them to wrap.
     &_gridWrapper {
       @include styles.flex-center;
       max-width: 320px;
@@ -148,10 +175,12 @@
       justify-content: center;
     }
 
+    // Hides skill names on mobile screens.
     &_item_name {
       display: none;
     }
 
+    // Removes the decorative circle background on mobile.
     &_circle {
       aspect-ratio: auto;
       max-width: 100%;
@@ -162,31 +191,37 @@
       }
     }
 
+    // Makes the learning text use the full available width.
     &_circle_text {
       width: 100%;
       gap: 1rem;
     }
 
+    // Styles the heading of the learning section.
     &_LHeading {
       color: styles.$primary;
       font-weight: 600;
       margin: 0;
     }
 
+    // Adjusts the learning description text size.
     &_Ltext {
       font-size: 0.9rem;
     }
 
+    // Arranges learning icons horizontally with more spacing.
     &_LIcons {
       display: flex;
       justify-content: center;
       gap: 2rem;
     }
 
+    // Sets a fixed icon size on mobile.
     &_Litem img {
       width: 28px;
     }
 
+    // Displays and styles the talk button on mobile.
     &_talkBtn {
       padding: 13px 30px;
       border-radius: 30px;
@@ -200,8 +235,3 @@
   }
 }
 
-//  @media screen and (max-width: 480px) {
-
-//  }
-// @media screen and (min-width: 481px) and (max-width: 768px){}
-// @media screen and (min-width: 768px) and (max-width: 1024px){}

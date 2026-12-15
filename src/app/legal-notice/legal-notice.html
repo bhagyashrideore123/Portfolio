@@ -1,8 +1,14 @@
+<!-- Header with the menu. -->
 <app-header></app-header>
+<!-- Legal notice page: dark background, content in one column. -->
 <div class="main_legalNotice">
+    <!-- Text column (maximum 1440px wide). -->
     <div class="main_legalNotice_legal-notice wrapper">
+        <!-- Back arrow: a click goes to the home page. -->
         <img class="imgClass" routerLink="/" src="assets/fonts/images/icons/Arrow Up.svg" alt="back_arrow">
+        <!-- Page title. -->
         <h1>{{'legal_Notice.title'|translate}}</h1>
+        <!-- Imprint: name and address. -->
         <h2>{{'legal_Notice.Imprint'|translate}}</h2>
         <ul>
             <li>Bhagyashri Deore</li>
@@ -10,6 +16,7 @@
             <li>85586, Poing</li>
         </ul>
 
+        <!-- Contact by e-mail. -->
         <section>
             <h2>{{'legal_Notice.Exploring'|translate}}</h2>
             <p>Email: <a href="mailto:contact@deore-bhagyashri.de">contact@deore-bhagyashri.de</a></p>
@@ -17,6 +24,7 @@
 
 
 
+        <!-- Section: acceptance. -->
         <section>
             <h2>{{'legal_Notice.Acceptance'|translate}}</h2>
             <p>
@@ -25,6 +33,7 @@
                 {{'legal_Notice.Acceptance_p2'|translate}}</p>
         </section>
 
+        <!-- Section: scope. -->
         <section>
             <h2>{{'legal_Notice.scope'|translate}}</h2>
             <p>
@@ -40,6 +49,7 @@
             </p>
         </section>
 
+        <!-- Section: rights. -->
         <section>
             <h2>{{'legal_Notice.rights'|translate}}</h2>
             <p>{{'legal_Notice.rights1'|translate}}
@@ -47,6 +57,7 @@
                     class="textColor">{{'legal_Notice.Portfolio'|translate}}</span>{{'legal_Notice.rights3'|translate}}
             </p>
         </section>
+        <!-- Section: use. -->
         <section>
             <h2>{{'legal_Notice.use'|translate}}</h2>
             <p>
@@ -56,6 +67,7 @@
                     class="textColor">{{'legal_Notice.Portfolio'|translate}}</span>.
             </p>
         </section>
+        <!-- Section: disclaimer. -->
         <section>
             <h2>{{'legal_Notice.disclamer'|translate}}</h2>
             <p>
@@ -66,6 +78,7 @@
                     class="textColor">{{'legal_Notice.Portfolio'|translate}}</span>.
             </p>
         </section>
+        <!-- Section: indemnity. -->
         <section>
             <h2>{{'legal_Notice.Indemnity'|translate}}</h2>
             <p>{{'legal_Notice.Indemnity1'|translate}}
@@ -74,9 +87,11 @@
                     class="textColor">{{'legal_Notice.Portfolio'|translate}}</span>{{'legal_Notice.Indemnity3'|translate}}
             </p>
         </section>
+        <!-- Contact for questions (e-mail link). -->
         <p class="textSpace">{{'legal_Notice.questions'|translate}}<a
                 href="mailto:deore.bhagyashri28@web.de">deore.bhagyashri28@web.de</a>.
         </p>
+        <!-- Date: shows today's date from the component (`todaysDate`). -->
         <p class="textSpace">Date: {{todaysDate|date}}</p>
     </div>
 </div>

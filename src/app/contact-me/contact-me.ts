@@ -11,6 +11,14 @@ import {
 import { RouterLink } from '@angular/router';
 import { TranslateDirective, TranslatePipe } from '@ngx-translate/core';
 
+/**
+ * Creates a validator that rejects string values beginning with a space.
+ *
+ * Non-string values and strings without a leading space are considered valid.
+ *
+ * @returns A validator function that returns `{ noLeadingSpace: true }`
+ * when the control value starts with a space, or `null` otherwise.
+ */
 export function noLeadingSpaceValidator(): ValidatorFn {
   return (control: AbstractControl): ValidationErrors | null => {
     if (typeof control.value === 'string' && control.value.startsWith(' ')) {
@@ -20,6 +28,13 @@ export function noLeadingSpaceValidator(): ValidatorFn {
   };
 }
 
+/**
+ * Manages the contact form, validates its fields, and submits contact details
+ * to the configured mail endpoint.
+ *
+ * The component uses a reactive Angular form and exposes submission status
+ * to the `contact-me.html` template.
+ */
 @Component({
   imports: [ReactiveFormsModule, TranslatePipe, TranslateDirective, RouterLink],
   selector: 'app-contact-me',
@@ -27,17 +42,36 @@ export function noLeadingSpaceValidator(): ValidatorFn {
   templateUrl: './contact-me.html',
 })
 export class ContactMe {
+  /** Angular HTTP client used to send the contact form data. */
   http = inject(HttpClient);
+
+  /** Form builder used to create the reactive contact form. */
   fb = inject(FormBuilder);
 
-  // Path of your PHP file. It is in public/assets/sendMail.php, so after "ng build" it is in assets/sendMail.php.
-  // No "/" at the start: then it also works when the site is in a folder like /portfolio/.
+  /**
+   * Relative URL of the PHP endpoint that processes contact form submissions.
+   *
+   * Keeping this path relative allows the site to work when deployed in a
+   * subdirectory.
+   */
   mailUrl = 'sendMail.php';
 
-  sentForm: boolean = false; // true after the e-mail was sent
-  mailError: boolean = false; // true if sending did not work
-  sending: boolean = false; // true while the request is running (button is disabled)
+  /** Indicates that the latest form submission completed successfully. */
+  sentForm: boolean = false;
 
+  /** Indicates that the latest form submission failed. */
+  mailError: boolean = false;
+
+  /** Indicates that a submission request is currently in progress. */
+  sending: boolean = false;
+
+  /**
+   * Reactive contact form and its validation rules.
+   *
+   * The name, email, and message fields are required and reject leading
+   * spaces. The message is limited to 200 characters, and the privacy policy
+   * checkbox must be selected before the form can be submitted.
+   */
   userForm = this.fb.group({
     name: ['', [Validators.required, noLeadingSpaceValidator()]],
     email: [
@@ -45,7 +79,7 @@ export class ContactMe {
       [
         Validators.required,
         Validators.email,
-        Validators.pattern('^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$'),
+        Validators.pattern('^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,4}$'),
         noLeadingSpaceValidator(),
       ],
     ],
@@ -53,13 +87,22 @@ export class ContactMe {
     policycheck: [false, Validators.requiredTrue],
   });
 
+  /**
+   * Validates and submits the contact form to the mail endpoint.
+   *
+   * Submission is skipped when the form is invalid or another request is
+   * already in progress. On success, the form is reset and the success state
+   * is displayed; on failure, the error state is displayed.
+   *
+   * @returns Nothing. The HTTP request is handled through its subscription.
+   */
   formSubmit() {
-    // stop if the form is not valid or a request is already running
+    // Stop if the form is not valid or a request is already running.
     if (this.userForm.invalid || this.sending) {
       return;
     }
 
-    // only these 3 values are needed by sendMail.php
+    // Only these 3 values are needed by sendMail.php.
     const { name, email, message } = this.userForm.value;
 
     this.sending = true;
@@ -81,13 +124,32 @@ export class ContactMe {
     });
   }
 
+  /**
+   * Resets all contact form controls to their initial values.
+   *
+   * @returns Nothing.
+   */
   formReset() {
     this.userForm.reset();
   }
 
+  /**
+   * Gets the email form control.
+   *
+   * @returns The email control, or `null` if it cannot be found.
+   */
   get email() {
     return this.userForm.get('email');
   }
+
+  /**
+   * Determines whether the privacy policy validation error should be shown.
+   *
+   * The error is visible only after the checkbox has been touched and its
+   * required validation has failed.
+   *
+   * @returns `true` when the privacy policy checkbox should display an error.
+   */
   get showPolicyError(): boolean {
     const control = this.userForm.controls['policycheck'];
     return control.touched && !!control.errors?.['required'];

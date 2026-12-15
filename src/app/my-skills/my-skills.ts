@@ -1,20 +1,37 @@
 import { Component } from '@angular/core';
 import { TranslateDirective, TranslatePipe, TranslateService } from '@ngx-translate/core';
 
-
+/**
+ * Defines the structure of a skill or technology.
+ */
 interface Skill {
+  /** Display name of the skill or technology. */
   name: string;
-  icon: string; 
+
+  /** Path to the icon representing the skill. */
+  icon: string;
 }
 
+/**
+ * Component displaying technical skills and technologies
+ * currently being learned.
+ */
 @Component({
+  // Pipes and directives used in the component template.
   imports: [TranslatePipe, TranslateDirective],
+
+  // Custom HTML selector for this component.
   selector: 'app-my-skills',
+
+  // Stylesheet applied to the skills section.
   styleUrl: './my-skills.scss',
+
+  // HTML template containing the skills section.
   templateUrl: './my-skills.html',
 })
-
 export class MySkills {
+
+  /** List of skills and technologies already acquired. */
   skills: Skill[] = [
     { name: 'Angular', icon: 'assets/fonts/images/icons/Icons.svg' },
     { name: 'TypeScript', icon: 'assets/fonts/images/icons/Icons (1).svg' },
@@ -28,6 +45,7 @@ export class MySkills {
     { name: 'Scrum', icon: 'assets/fonts/images/icons/scrum.svg' },
   ];
 
+  /** List of technologies currently being learned. */
   learning: Skill[] = [
     { name: 'React', icon: 'assets/fonts/images/icons/React.svg' },
     { name: 'Vue.js', icon: 'assets/fonts/images/icons/Vue Js.svg' },

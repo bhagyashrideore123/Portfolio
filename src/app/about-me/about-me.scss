@@ -1,7 +1,7 @@
 @use '../../../public/assets/styles';
 
-
-
+// Main container for the About Me section.
+// Defines the background, text color, font and overall alignment.
 .aboutme {
   @include styles.flex-center;
   justify-content: center;
@@ -10,10 +10,12 @@
   color: styles.$secondary;
   font-family: Josefin Sans;
 
+  // Highlights the project name using the primary theme color.
   &_project span {
     color: styles.$primary;
   }
 
+  // Section heading styling.
   h2 {
     color: styles.$primary;
     font-size: clamp(1.25rem, 2.5vw, 2rem);
@@ -23,6 +25,7 @@
     padding-top: 100px;
   }
 
+  // Main wrapper keeps the content centered and limits its maximum width.
   &_wrapper {
     width: 100%;
     min-width: 0;
@@ -32,11 +35,13 @@
     flex-direction: column;
   }
 
+  // Flex wrapper distributes its children horizontally.
   &_flexwapper {
     @include styles.flex-center;
     justify-content: space-between;
   }
 
+  // Grid container displays testimonial cards in a flexible row layout.
   &_grid {
     display: flex;
     flex-wrap: wrap;
@@ -46,16 +51,19 @@
     max-width: 1440px;
   }
 
+  // Individual testimonial card.
+  // Cards grow and shrink while maintaining a minimum width and square shape.
   &_card {
     position: relative;
-    flex: 1 1 260px; // grow, shrink, and never go below 260px wide:flex-grow: 1; flex-shrink: 1; flex-basis: 260px:
-    max-width: 340px; // stops a lone card from stretching too wide
+    flex: 1 1 260px;
+    max-width: 340px;
     aspect-ratio: 1;
     display: flex;
     align-items: center;
     justify-content: center;
     transition: opacity 5s ease;
 
+    // Decorative background displayed behind the testimonial content.
     &::before {
       content: '';
       position: absolute;
@@ -64,6 +72,7 @@
       opacity: 1;
     }
 
+    // Changes the card background when the user hovers over it.
     &:hover {
       &::before {
         display: none;
@@ -73,23 +82,27 @@
     }
   }
 
+  // Positions the testimonial text above the decorative background.
   &_content {
-    position: relative; // sits above the ::before layer
+    position: relative;
     width: 72%;
     text-align: center;
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
 
+    // Responsive testimonial name styling.
     h3 {
       font-size: clamp(1.1rem, 1.6vw, 1.4rem);
     }
 
+    // Controls the quote's font size and line spacing.
     blockquote {
       font-size: clamp(0.8rem, 1vw, 0.95rem);
       line-height: 1.5;
     }
 
+    // Styles the LinkedIn link.
     a {
       text-decoration: underline;
       font-size: 0.85rem;
@@ -97,38 +110,45 @@
     }
   }
 
+  // Responsive layout for tablets and smaller screens.
+  // Testimonial cards become horizontally scrollable instead of wrapping.
   @media (max-width: 1024px) {
 
+    // Adjusts heading spacing for smaller screens.
     h2 {
       padding: 80px 20px 20px;
       margin-bottom: unset;
     }
 
+    // Creates a horizontally scrollable testimonial carousel.
     &_grid {
-      width: 100%; // the column wrapper centers its children, so the grid needs a full width to scroll
+      width: 100%;
       box-sizing: border-box;
-      flex-wrap: nowrap; // one row instead of stacking
-      justify-content: flex-start; // cards start at the left, like Figma
+      flex-wrap: nowrap;
+      justify-content: flex-start;
       gap: 16px;
-      padding: 24px 16px; // 16px at the left edge, like Figma
-      overflow-x: auto; // swipe sideways
+      padding: 24px 16px;
+      overflow-x: auto;
       scroll-snap-type: x mandatory;
       scroll-padding-inline: 16px;
-      scrollbar-width: none; // Figma shows no scrollbar
+      scrollbar-width: none;
 
+      // Hides the scrollbar in WebKit-based browsers.
       &::-webkit-scrollbar {
         display: none;
       }
     }
 
+    // Sets a responsive card width and enables scroll snapping.
     &_card {
-      flex: 0 0 min(300px, 78vw); // fixed card width; at 78vw the next card peeks in
-      scroll-snap-align: start; // a swipe stops with a card at the left edge
+      flex: 0 0 min(300px, 78vw);
+      scroll-snap-align: start;
     }
 
+    // Adjusts testimonial content width on smaller screens.
     &_content {
       width: 76%;
-      text-align: center; // Figma mobile text is left-aligned
+      text-align: center;
     }
   }
 }

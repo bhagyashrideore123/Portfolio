@@ -5,6 +5,10 @@ import { TranslateDirective, TranslatePipe, TranslateService } from '@ngx-transl
 import { RouterLink } from '@angular/router';
 
 
+/**
+ * Legal notice page: imprint (name, address, e-mail) and terms of use.
+ * The page shows today's date at the bottom.
+ */
 @Component({
   imports: [DatePipe, Header, TranslatePipe, TranslateDirective, RouterLink],
   selector: 'app-legal-notice',
@@ -13,9 +17,14 @@ import { RouterLink } from '@angular/router';
 })
 export class LegalNotice {
 
+/**
+ * Today's date, shown at the bottom of the page.
+ */
 todaysDate:Date = new Date();
+/**
+ * Writes `todaysDate` to the browser console.
+ */
 constructor(){
-  console.log(this.todaysDate);
 }
 
 }

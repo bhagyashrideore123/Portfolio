@@ -1,6 +1,12 @@
 import { Component } from '@angular/core';
 import { TranslateDirective, TranslatePipe, TranslateService } from '@ngx-translate/core';
 
+/**
+ * Displays the portfolio owner's testimonials and related project information.
+ *
+ * The component uses the Angular template in `about-me.html` and its styles
+ * from `about-me.scss`.
+ */
 @Component({
   imports: [TranslatePipe, TranslateDirective],
   selector: 'app-about-me',
@@ -8,6 +14,12 @@ import { TranslateDirective, TranslatePipe, TranslateService } from '@ngx-transl
   templateUrl: './about-me.html',
 })
 export class AboutMe {
+  /**
+   * Testimonials displayed in the About Me section.
+   *
+   * Each entry contains the contributor's name, associated project,
+   * testimonial quote, and LinkedIn profile URL.
+   */
   aboutmeData = [
     {
       name: 'Oguz Akankan',

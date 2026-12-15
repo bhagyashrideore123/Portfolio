@@ -1,17 +1,24 @@
+<!-- Hero section at the top of the home page: profile image, logo, name, role, social icons and the scroll-down arrow. -->
 <section class="hero" id="hero">
+    <!-- Invisible layer behind the open menu: a click on it closes the menu. -->
     @if (menu.isOpen()) {
     <div class="hero_backdrop" (click)="menu.close()"></div>
     }
 
+    <!-- Row with the image on the left and the text block on the right. -->
     <div class="hero_wrapper">
+        <!-- Profile image (background image). While the menu is open, the burger menu is shown here instead. -->
         <div class="hero_wrapper_back_image" [class.menu_open]="menu.isOpen()">
             @if (menu.isOpen()) {
             <app-burger-menu></app-burger-menu>
             }
         </div>
 
+        <!-- Right block: logo, social icons, name, role and the arrow. -->
         <div class="hero_detail">
+            <!-- Top row: logo on the left, social icons at the top right. -->
             <div class="hero_row_align">
+                <!-- Logo with name and role (hidden up to 1024px). -->
                 <figure>
                     <img src="assets/fonts/images/icons/LogoLight.svg" alt="Logo icon" class="hero-logo">
                     <figcaption class="flex_text_logo">
@@ -20,6 +27,7 @@
                     </figcaption>
                 </figure>
 
+                <!-- Links to e-mail, GitHub and LinkedIn (hidden up to 1024px). -->
                 <div class="hero_social-icons">
                     <a target="_blank" href="mailto:deore.bhagyashri28@web.de" class="img1" aria-label="mail_logo"><img
                             src="assets/fonts/images/icons/Email_light.svg" alt="mail_logo"></a>
@@ -30,11 +38,13 @@
                             alt="linkedin_logo"></a>
                 </div>
             </div>
+            <!-- Name and role. -->
             <div class="hero_detail-text">
                 <h1>Bhagyashri Deore</h1>
                 <p>{{'hero.role'|translate}}</p>
             </div>
 
+            <!-- Arrow button: scrolls down to the "Why me" section. -->
             <a href="#why-me" aria-label="Scroll down">
                 <img class="hero_scroll-down" src="assets/fonts/images/icons/Arrow Down.svg" alt="down_arrow_image">
             </a>
