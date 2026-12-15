@@ -1,11 +1,13 @@
 @use '../../../../public/assets/styles';
 
+// Host element: fills the space of its parent
 :host {
   display: block;
   width: 100%;
   height: 100%;
 }
 
+// Blue shape with the menu content, centered
 .burger_overlay {
   position: relative;
   z-index: 6;
@@ -25,6 +27,7 @@
   font-weight: 400;
 }
 
+// Language switch (DE / EN)
 .burger_overlay_lang {
   @include styles.flex-center;
   justify-content: center;
@@ -33,6 +36,7 @@
   font-weight: 400;
 }
 
+// Section links
 nav {
   @include styles.flex-center;
   flex-direction: column;

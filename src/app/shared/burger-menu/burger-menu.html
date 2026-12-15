@@ -1,4 +1,6 @@
+<!-- Mobile menu: blue shape with the section links and the language switch -->
 <div class="burger_overlay" id="burgerMenu">
+  <!-- Section links: a click on any link closes the menu -->
   <nav class="burger_overlay_nav" (click)="menu.close()">
             <a href="#why-me" class="main-header_headerMenu_item">{{'header.why-me' | translate}}</a>
             <a href="#skills" class="main-header_headerMenu_item">{{'header.skills' | translate}}</a>
@@ -6,6 +8,7 @@
             <a href="#contact" class="main-header_headerMenu_item">{{'header.contact' | translate}}</a>
   </nav>
 
+  <!-- Language switch: changes the language, then the menu closes -->
   <div class="burger_overlay_lang" (click)="menu.close()">
     <span  (click)="useLanguage('de')">DE</span>
     <span  (click)="useLanguage('en')">EN</span>

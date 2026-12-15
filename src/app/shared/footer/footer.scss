@@ -1,5 +1,6 @@
 @use '../../../../public/assets/styles';
 
+// Footer on desktop: legal notice on the left, logo in the middle, social icons on the right
 .main-footer {
   box-shadow: 5px 5px 15px 0px rgba(0, 0, 0, 0.20);
   @include styles.flex-center;
@@ -11,6 +12,7 @@
   font-family: Josefin Sans;
   font-size: 1.2rem;
 
+  // Row that holds the three parts of the footer
   &_wrapper {
     @include styles.flex-center;
     justify-content: space-between;
@@ -19,6 +21,7 @@
     background-color: styles.$header_footer_back;
   }
 
+  // Logo with name and role (the logo stretches a little on hover)
   figure {
     @include styles.flex-center;
     justify-content: center;
@@ -51,6 +54,7 @@
     }
   }
 
+  // Legal notice link and copyright text
   &_text {
     p {
       padding-top: 16px;
@@ -71,6 +75,7 @@
     color: styles.$secondary;
   }
 
+  // Social icons: the icon changes on hover
   &_iconAlign {
     @include styles.flex-center;
     gap: 16px;
@@ -90,6 +95,7 @@
   }
 }
 
+// Mobile and tablet (up to 1024px): the footer is fixed to the bottom of the screen and its parts are stacked
 @media screen and (max-width: 1024px) {
   .main-footer {
     position: fixed;
@@ -166,6 +172,7 @@
   }
 }
 
+// Tablet (768px to 1024px): more space around the footer and a bigger font
 @media screen and (min-width: 768px) and (max-width: 1024px) {
   .main-footer {
     padding: 30px;
