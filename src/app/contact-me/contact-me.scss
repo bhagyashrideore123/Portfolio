@@ -294,6 +294,19 @@
   }
 }
 
+// Smooth entrance animation for the success toast.
+@keyframes toastFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 // Responsive layout for mobile phones and small tablets (up to 768px).
 @media screen and (max-width: 768px) {
 

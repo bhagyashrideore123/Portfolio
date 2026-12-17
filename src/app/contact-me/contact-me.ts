@@ -10,7 +10,7 @@ import {
 } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { TranslateDirective, TranslatePipe } from '@ngx-translate/core';
-
+import { ToastService } from '../shared/toast.service';
 /**
  * Creates a validator that rejects string values beginning with a space.
  *
@@ -42,6 +42,9 @@ export function noLeadingSpaceValidator(): ValidatorFn {
   templateUrl: './contact-me.html',
 })
 export class ContactMe {
+  /** Stores the timer used to hide the success toast automatically. */
+  private successToastTimeout?: ReturnType<typeof setTimeout>;
+
   /** Angular HTTP client used to send the contact form data. */
   http = inject(HttpClient);
 
@@ -57,13 +60,15 @@ export class ContactMe {
   mailUrl = 'sendMail.php';
 
   /** Indicates that the latest form submission completed successfully. */
-  sentForm: boolean = false;
+  //sentForm: boolean = false;
 
   /** Indicates that the latest form submission failed. */
   mailError: boolean = false;
 
   /** Indicates that a submission request is currently in progress. */
   sending: boolean = false;
+  /** Indicates the toast service */
+  toast = inject(ToastService);
 
   /**
    * Reactive contact form and its validation rules.
@@ -106,15 +111,16 @@ export class ContactMe {
     const { name, email, message } = this.userForm.value;
 
     this.sending = true;
-    this.sentForm = false;
+    //this.sentForm = false;
     this.mailError = false;
 
     this.http.post(this.mailUrl, { name, email, message }).subscribe({
       next: (response) => {
         console.log('Email sent successfully:', response);
         this.sending = false;
-        this.sentForm = true;
+        //this.sentForm = true;
         this.userForm.reset();
+        this.toast.success('contact.sent_success');
       },
       error: (error) => {
         console.error('Email sending failed:', error);

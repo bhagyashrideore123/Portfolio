@@ -102,9 +102,13 @@
         <span class="error stdError contact_form_checkbox_error">{{'contact.errorPOlicy'|translate}}</span>
     }
 </div>
-            @if (sentForm) {
-            <div class="contact_form_status">{{'contact.sent_success'|translate}}</div>
-            }
+            <!-- Temporary success notification displayed after a successful submission. -->
+            <!-- @if (sentForm) {
+            <div class="contact_toast" role="status" aria-live="polite">
+                <span class="contact_toast_icon" aria-hidden="true">✓</span>
+                <span>{{'contact.sent_success'|translate}}</span>
+            </div>
+            } -->
             @if (mailError) {
             <div class="contact_form_status error stdError">{{'contact.sent_error'|translate}}</div>
             }

@@ -1,0 +1,79 @@
+@use '../../../../public/assets/styles';
+
+/** Toast message: a small box at the bottom right of the screen, above all other content. */
+.toast {
+  position: fixed;
+  right: 30px;
+  bottom: 30px;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  max-width: calc(100% - 40px);
+  padding: 18px 26px;
+
+  background-color: styles.$primary;
+  color: styles.$background;
+  border: 1px solid styles.$primary;
+  border-radius: 30px;
+
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 1rem;
+  line-height: 1.4;
+
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.2);
+
+  animation: toastFadeIn 0.3s ease-out;
+
+  /** Round icon in front of the text (check mark or exclamation mark). */
+  &_icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 25px;
+    height: 25px;
+
+    border: 1px solid styles.$background;
+    border-radius: 50%;
+
+    font-weight: bold;
+  }
+
+  /** Error toast: red instead of the primary color. */
+  &_error {
+    background-color: #ff6b6b;
+    border-color: #ff6b6b;
+  }
+}
+
+/** Smooth entrance of the toast: fades in and moves up a little. */
+@keyframes toastFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/** Up to 1024px: the footer is fixed at the bottom (about 146px high), so the toast sits above it. */
+@media screen and (max-width: 1024px) {
+  .toast {
+    right: 20px;
+    bottom: 160px;
+  }
+}
+
+/** For visitors who switched off animations in their system settings. */
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation: none;
+  }
+}

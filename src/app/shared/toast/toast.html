@@ -1,0 +1,10 @@
+<!-- The area stays in the page all the time, so screen readers read a new message when it appears. -->
+<div class="toast_area" aria-live="polite">
+    @if (toastService.toast(); as toast) {
+    <!-- The message can be a translation key, the translate pipe shows the text in the selected language. -->
+    <div class="toast" [class.toast_error]="toast.type === 'error'">
+        <span class="toast_icon" aria-hidden="true">{{ toast.type === 'error' ? '!' : '✓' }}</span>
+        <span>{{ toast.message | translate }}</span>
+    </div>
+    }
+</div>
